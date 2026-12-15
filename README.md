@@ -1,24 +1,25 @@
 # Pocket Dev Studio
 
-Projeto pessoal de IDE mobile-first com estante de projetos, editor, prévia e integração local com Codex.
+IDE mobile-first para Android, com estante de projetos, editor, pré-visualização e integração local planejada com Codex.
 
-## Estado do repositório
+## Importação 3.3.5-alpha
 
-Este repositório foi criado para centralizar o desenvolvimento do Pocket Dev Studio. O código-fonte ainda será importado e revisado antes de qualquer release.
+A branch `import/v3.3.5-alpha-source` prepara a revisão da versão 3.3.5-alpha.
 
-- Web/PWA: baseline disponível localmente na versão 3.2.0.
-- Android Companion: existe um pacote de código-fonte 3.2.0, ainda sem APK validado.
-- Codex App Server: integração Android não deve ser considerada funcional até concluir build, teste de runtime e login real.
-- Nenhuma chave de API deve ser necessária; o objetivo é usar o fluxo oficial de login ChatGPT/Codex.
+**SHA-256 esperado do pacote-fonte completo:**
+`045458e4f4ad4a208e0de7025fafc9b9df3659773500140008a2f5da425e2ccf`
 
-## Regras de release
+O arquivo binário ZIP ainda precisa ser enviado pelo GitHub Web ou Git LFS. O registro em `source-archives/` é apenas um ponteiro de integridade; não representa o ZIP como armazenado.
 
-1. Não anunciar recursos como prontos só porque a interface existe.
-2. Não distribuir APK antes de validar build, runtime e login.
-3. Preservar histórico e trabalhar em branches/commits revisáveis.
-4. Nunca armazenar credenciais, tokens ou dados privados no repositório.
-5. Cada release deve incluir testes, limitações conhecidas e instruções claras.
+## Regras de desenvolvimento
 
-## Próxima etapa
+1. Trabalhar em branches e Pull Requests revisáveis; não fazer merge automático.
+2. Não declarar recursos prontos apenas porque a interface ou os contratos estáticos existem.
+3. Não publicar APK antes de build Android real, runtime ARM64, login e testes em aparelho.
+4. Nunca versionar credenciais, tokens, cookies, keystores ou dados pessoais.
+5. Não simular executáveis, resultados de autenticação ou chamadas do App Server.
+6. Preservar testes, backups, rollback, aprovações explícitas e restrições de segurança.
 
-Importar os fontes reais da PWA e do Android Companion, revisar a arquitetura e adicionar CI para validações e build Android.
+## Estado
+
+Consultar `docs/REPOSITORY-STATUS.md`. O runtime Codex Android ARM64, o APK e os testes reais em dispositivo ainda não estão validados.
