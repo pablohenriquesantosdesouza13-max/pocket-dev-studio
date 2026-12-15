@@ -1,0 +1,22 @@
+name: Verify source archives
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Android source archive
+        run: |
+          test -s source-archives/Pocket-Dev-Studio-Android-Companion-v3.2.0-source.zip
+          unzip -t source-archives/Pocket-Dev-Studio-Android-Companion-v3.2.0-source.zip
+          unzip -l source-archives/Pocket-Dev-Studio-Android-Companion-v3.2.0-source.zip
