@@ -86,7 +86,7 @@ jobs:
               raise SystemExit("Pinned Termux Codex recipe changed; expected install block was not found exactly once.")
           text = text.replace(
               needle,
-              needle + chr(10) + chr(9) + 'bash "$TERMUX_SCRIPTDIR/scripts/pds-collect-codex-runtime-libs.sh"',
+              needle + chr(10) + chr(9) + 'TERMUX_PREFIX="$TERMUX_PREFIX" bash "$TERMUX_SCRIPTDIR/scripts/pds-collect-codex-runtime-libs.sh"',
           )
           path.write_text(text)
           PY
