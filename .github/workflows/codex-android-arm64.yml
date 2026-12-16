@@ -59,7 +59,7 @@ jobs:
               raise SystemExit("Pinned Termux Codex recipe changed; expected install block was not found exactly once.")
           text = text.replace(
               needle,
-              needle + '\\n\\tbash "$TERMUX_SCRIPTDIR/scripts/pds-collect-codex-runtime-libs.sh"',
+              needle + chr(10) + chr(9) + 'bash "$TERMUX_SCRIPTDIR/scripts/pds-collect-codex-runtime-libs.sh"',
           )
           path.write_text(text)
           PY
@@ -140,6 +140,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.6.0'
+
+      - name: Verify Gradle Wrapper integrity
+        working-directory: pocket-dev-studio/android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha/gradle/wrapper
+        run: |
+          set -euo pipefail
+          sha256sum --check gradle-wrapper.jar.sha256
+          test -x ../../gradlew
 
       - name: Build, lint and verify Companion APK
         working-directory: pocket-dev-studio/android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha
