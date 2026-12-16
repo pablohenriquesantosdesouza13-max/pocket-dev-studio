@@ -5,34 +5,36 @@ Last reviewed: 2026-12-16
 ## Importação 3.3.5-alpha
 
 - O ZIP verdadeiro `source-archives/Pocket-Dev-Studio-v3.3.5-alpha-source.zip` está presente na branch `import/v3.3.5-alpha-source`.
-- O GitHub Actions confirmou o SHA-256 esperado: `045458e4f4ad4a208e0de7025fafc9b9df3659773500140008a2f5da425e2ccf`.
-- `unzip -t` passou, a inspeção de caminhos rejeita path traversal e symlinks, e a extração segura foi aprovada.
-- Os testes Node e Python passaram na validação do workflow de importação: 15 testes Node e 63 testes Python.
-- A árvore-fonte 3.3.5-alpha foi importada na branch dedicada, sem alterações em `main`.
-- O workflow Android Companion será adicionado separadamente através da API do GitHub devido à permissão especial para criar arquivos em `.github/workflows/`.
+- GitHub Actions confirmou o SHA-256 esperado, validou `unzip -t`, inspecionou caminhos e executou a extração segura.
+- 15 testes Node e 63 testes Python passaram.
+- Os fontes estão importados na branch dedicada; `main` continua sem merge.
+- O importador foi restringido para executar novamente somente se o ZIP de origem mudar, evitando sobrescrever futuras correções.
 
-## Estado técnico conhecido
+## Build Android Companion
 
-- O relatório original registra 78 testes automatizados aprovados (15 Node + 63 Python) e quatro classes Kotlin compiladas contra stubs mínimos.
-- Isso não equivale a um build Android completo ou teste físico.
-- O Gradle Wrapper completo (scripts e JAR) ainda não existe no pacote importado.
-- O runtime Codex Android ARM64 real e suas bibliotecas não estão presentes no ZIP; o empacotador apenas prepara e valida artefatos fornecidos.
-- Nenhum APK foi gerado ou testado nesta etapa.
+- Wrapper oficial Gradle 9.6.0: `gradlew`, `gradlew.bat` e `gradle-wrapper.jar` estão incluídos.
+- A distribuição Gradle 9.6.0 está fixada por SHA-256 oficial em `gradle-wrapper.properties`.
+- Workflow Android concluiu `:app:assembleDebug`, `:app:lintDebug` e verificação `apksigner` com sucesso.
+- Artifact debug disponível no GitHub Actions: `Pocket-Dev-Studio-Android-3.3.5-alpha-debug`.
+- Esse APK inicial ainda não inclui Codex/Code Mode Host; é apenas a validação do Companion.
 
-## Pendências
+## Runtime Codex Android ARM64
 
-1. Executar o workflow de build Android com Android SDK e Gradle fixados.
-2. Corrigir eventuais erros reais de Gradle, AGP, Kotlin, manifest ou dependências.
-3. Compilar Codex e codex-code-mode-host para Android ARM64 usando processo reprodutível baseado na receita Termux, com commit e dependências fixados.
-4. Auditar ELF, linker, DT_NEEDED, SONAME, bibliotecas privadas e SHA-256 dos binários reais.
-5. Empacotar runtime real, gerar APK debug, verificar assinatura e instalar em aparelho Android ARM64.
-6. Validar App Server stdio, helper Code Mode, login ChatGPT por código, account/read, threads, mensagens e ferramentas no aparelho.
-7. Testar WebView, seletor de arquivos, persistência, backup/restore, aprovação/recusa, rollback e preview.
-8. Rever URL/origens da PWA e publicar somente após testes.
-9. Preparar assinatura release segura e testar no Motorola G34.
+- Pipeline dedicada criada usando o repositório Termux fixado no commit `7cee0fbc1a64329584f4c22af6c399b66c1a2897`.
+- Receita Codex fixada em `0.177.4`, com SHA-256 do fonte verificado.
+- Patch PDS `CODEX_CODE_MODE_HOST_PATH` é aplicado pelo mecanismo oficial de patches do pacote Termux.
+- Coletor percorre a cadeia de `DT_NEEDED` e inclui somente bibliotecas privadas requeridas, sem substituir bibliotecas do sistema Android.
+- Workflow de compilação está em execução; ainda não há binários aprovados nem runtime-manifest real.
 
-## Critério de aceite
+## Pendências obrigatórias
 
-Não declarar release estável até que CI complete o build Android real e o app funcione em aparelho ARM64 com login, chat, helper, chamadas de ferramentas, aprovação/recusa, persistência e preview.
+1. Concluir build Codex + Code Mode Host com Rusty V8 no pacote Termux.
+2. Corrigir erros que apareçam no ambiente de build e verificar o patch upstream no checkout compilado.
+3. Passar os executáveis e bibliotecas reais pelo `prepare_android_runtime.py`.
+4. Gerar APK com runtime integrado e verificar assinatura/hash.
+5. Instalar no Motorola G34 e validar linker, `codex --version`, App Server stdio, helper e Code Mode.
+6. Testar login oficial, `account/read`, threads, chat, ferramentas, sandbox read-only, aprovações e rollback.
+7. Decidir se o Companion carrega a PWA remotamente ou incorpora a PWA no APK antes do teste físico definitivo.
+8. Fazer assinatura release permanente e implantação HostGator somente após aprovação.
 
-A validação do ZIP e os testes de fonte não comprovam runtime Codex nem APK funcional.
+Nenhum APK sem runtime deve ser apresentado como Pocket Dev Studio com agente funcional.
