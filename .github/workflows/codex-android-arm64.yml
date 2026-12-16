@@ -9,6 +9,7 @@ on:
       - "tools/termux-collect-codex-runtime-libs.sh"
       - "android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha/patches/codex-android-code-mode-host-path.patch"
       - "tools/prepare_android_runtime.py"
+      - "web/**"
       - "android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha/app/**"
 
 permissions:
