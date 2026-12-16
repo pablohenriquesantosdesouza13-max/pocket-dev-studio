@@ -5,10 +5,6 @@ on:
     branches: ["import/**"]
     paths:
       - "source-archives/Pocket-Dev-Studio-v3.3.5-alpha-source.zip"
-  pull_request:
-    branches: [main]
-    paths:
-      - "source-archives/Pocket-Dev-Studio-v3.3.5-alpha-source.zip"
   workflow_dispatch:
 
 permissions:
