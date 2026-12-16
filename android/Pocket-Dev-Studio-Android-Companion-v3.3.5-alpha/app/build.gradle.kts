@@ -1,4 +1,23 @@
+import org.gradle.api.tasks.Sync
+
 plugins { id("com.android.application") }
+
+val repositoryWebDirectory = rootProject.projectDir.parentFile.parentFile.resolve("web")
+val generatedWebAssetsDirectory = layout.buildDirectory.dir("generated/pds-web-assets")
+
+android.sourceSets.getByName("main").assets.srcDir(generatedWebAssetsDirectory)
+
+val syncPocketDevWebAssets = tasks.register<Sync>("syncPocketDevWebAssets") {
+    from(repositoryWebDirectory) {
+        exclude("README.md")
+        exclude("docs/**")
+    }
+    into(generatedWebAssetsDirectory.map { it.dir("pocket-dev-studio-web") })
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(syncPocketDevWebAssets)
+}
 
 dependencies {
     implementation("androidx.activity:activity:1.13.0")
