@@ -19,3 +19,7 @@ credentials.json
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Python test/build artifacts
+__pycache__/
+*.py[cod]
