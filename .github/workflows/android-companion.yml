@@ -61,7 +61,7 @@ jobs:
 
       - name: Build and lint debug Companion
         working-directory: android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha
-        run: gradle --no-daemon --stacktrace :app:assembleDebug :app:lintDebug
+        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:lintDebug
 
       - name: Verify and hash debug APK
         working-directory: android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha
