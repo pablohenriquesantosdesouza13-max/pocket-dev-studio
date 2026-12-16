@@ -2,43 +2,45 @@
 
 Data: 16 de dezembro de 2026
 
-## Base importada e validada
+## Base importada
 
-- O pacote-fonte 3.3.5-alpha foi enviado ao repositório e conferido por SHA-256 e integridade ZIP.
-- A árvore completa foi importada na branch `import/v3.3.5-alpha-source`; a branch `main` permanece sem merge.
-- Testes no GitHub Actions: 15 Node + 63 Python aprovados.
-- A PWA passou na validação estrutural e nos testes do backup/ZIP.
+- O ZIP-fonte 3.3.5-alpha foi enviado, conferido por SHA-256, testado com `unzip -t` e extraído com validação de caminhos.
+- A árvore completa está na branch `import/v3.3.5-alpha-source`; a `main` continua sem merge.
+- O workflow de importação confirmou 15 testes Node e 63 testes Python aprovados.
 
 ## Companion Android
 
-- JDK 17, Android SDK 36, Build Tools 36.0.0 e Gradle 9.6.0 foram configurados no GitHub Actions.
-- Migração de `onBackPressed` para AndroidX `OnBackPressedDispatcher` corrigiu o erro lint `GestureBackNavigation`.
-- Um build real do Companion concluiu `assembleDebug`, `lintDebug` e `apksigner verify`.
-- Artifact de depuração produzido: `Pocket-Dev-Studio-Android-3.3.5-alpha-debug` (run 49682254469). Esse APK **não contém o runtime Codex**.
-- O Gradle Wrapper oficial 9.6.0 foi adicionado: `gradlew`, `gradlew.bat`, `gradle-wrapper.jar`, checksum SHA-256 do JAR e distribuição fixada por SHA-256.
-- Uma nova execução está validando o Wrapper após correção do `distributionUrl`; builds anteriores falharam porque a URL tinha uma barra invertida literal a mais.
+- JDK 17, Android SDK 36, Build Tools 36.0.0 e Gradle 9.6.0 já foram configurados no GitHub Actions.
+- A migração de `onBackPressed` para AndroidX `OnBackPressedDispatcher` corrigiu o erro lint de navegação preditiva do Android 16.
+- Um primeiro APK debug do Companion concluiu `assembleDebug`, `lintDebug` e `apksigner verify` (run `49682254469`). **Esse APK é antigo, não inclui Codex e não contém ainda a PWA local embutida; não é o APK para instalar como versão final.**
+- O Gradle Wrapper oficial 9.6.0 está incluído (`gradlew`, `gradlew.bat`, JAR) com SHA-256 do JAR e da distribuição fixados.
+- A PWA está sendo incorporada no APK via `WebViewAssetLoader`, em `https://appassets.androidplatform.net/assets/pocket-dev-studio-web/`. A tarefa de cópia foi migrada para a Variant Sources API do AGP após a primeira tentativa usar um `Provider` rejeitado pelo AGP 9.4. A CI mais recente precisa confirmar o novo build e os arquivos dentro do APK.
+- A PWA embutida não depende da publicação HostGator para os testes Android. O deploy HostGator é apenas para a edição Web pública.
 
 ## Runtime Codex Android ARM64
 
-- Pipeline separada preparada com a receita oficial Termux, fixada no commit `7cee0fbc1a64329584f4c22af6c399b66c1a2897`.
-- Codex 0.177.4 e checksum do tarball de origem estão fixados.
-- Patch `CODEX_CODE_MODE_HOST_PATH` é injetado na pasta de patches do pacote Termux.
-- Script de coleta de dependências percorre a cadeia `DT_NEEDED` com `readelf` e coleta somente bibliotecas privadas para o bundle.
-- O primeiro workflow verificou checkout, receita e preparação do patch, depois iniciou a compilação oficial Termux. A tentativa inicial foi baseada numa injeção de script corrigida depois; a pipeline corrigida está na branch e aguarda execução.
-- **Ainda não existe binário Codex/Code Mode Host aprovado, runtime-manifest real nem APK com agente integrado.**
+- Pipeline dedicada usa a receita oficial Termux fixada no commit `7cee0fbc1a64329584f4c22af6c399b66c1a2897`.
+- Codex `0.177.4` e SHA-256 do código-fonte estão fixados.
+- O patch `CODEX_CODE_MODE_HOST_PATH` é colocado no diretório de patches de nível superior do pacote Termux, onde o mecanismo oficial o aplica antes da compilação.
+- O coletor percorre a cadeia `DT_NEEDED` com `readelf` e reúne apenas bibliotecas privadas realmente exigidas.
+- A execução GitHub Actions mais recente passou por checkout do Termux e verificação da receita/patch; a etapa longa de compilação Codex + Code Mode Host/Rusty V8 continua em execução.
+- **Ainda não há binários ARM64 aprovados, manifesto de runtime real ou APK com o agente integrado.**
 
-## Pendências para fechar o projeto
+## Pendências obrigatórias
 
-1. Concluir a compilação Codex + Code Mode Host com Rusty V8 no builder Termux fixado.
-2. Corrigir qualquer falha de container, ferramenta, patch ou linker que apareça; não fabricar executáveis nem substituir binários Linux genéricos.
-3. Auditar os ELF Android AArch64, interpretador, SONAME, dependências dinâmicas e SHA-256.
-4. Preparar o runtime com `tools/prepare_android_runtime.py` e gerar o manifesto.
-5. Compilar o APK debug com runtime integrado, conferir assinatura e hashes.
-6. Instalar no Motorola G34 e validar inicialização, App Server stdio, helper Code Mode, login oficial, threads, mensagens e ferramentas.
-7. Comprovar sandbox read-only, aprovação/recusa, rollback, backup/restore, persistência, importação de arquivos e preview.
-8. Definir URL/PWA do Companion e testar o caminho final de publicação.
-9. Configurar chave release com armazenamento seguro e publicar o pacote Web na HostGator depois da revisão final.
+1. Concluir Codex + Code Mode Host ARM64 no builder Termux; corrigir falhas reais do builder, patch ou linker.
+2. Auditar ELF64/AArch64, PIE, interpretador Android, `DT_NEEDED`, SONAME e SHA-256.
+3. Preparar o bundle com `tools/prepare_android_runtime.py`, gerar o manifesto e confirmar as dependências.
+4. Gerar APK com runtime e PWA embutidos; verificar assinatura e presença dos assets.
+5. Instalar no Motorola G34 e testar linker, `codex --version`, App Server stdio, helper Code Mode, login oficial e chat.
+6. Comprovar sandbox read-only, chamadas de ferramentas, aprovação/recusa, rollback, backup/restore, persistência e seletor de arquivos.
+7. Só depois gerar a assinatura release permanente e publicar a PWA na HostGator.
 
-## Limite atual
+## O que depende do usuário
 
-O Companion Android já foi compilado sem o agente. O runtime Codex ARM64 e a validação física ainda estão pendentes. Não considerar o app pronto para uso até os testes reais no G34 passarem.
+- Instalar o APK integrado e executar testes no Motorola G34.
+- Realizar o login oficial no próprio aparelho.
+- Guardar/configurar a chave de assinatura release e os segredos no GitHub, sem enviar credenciais ao repositório.
+- Publicar a PWA na HostGator, caso queira a versão Web pública.
+
+O PR nº 2 permanece Draft. Não fazer merge na `main` nem chamar o projeto de pronto até a CI atual e os testes físicos serem aprovados.
