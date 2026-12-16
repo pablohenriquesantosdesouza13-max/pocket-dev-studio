@@ -17,6 +17,10 @@ fi
 PROPERTIES="$ANDROID/gradle/wrapper/gradle-wrapper.properties"
 grep -Fq "gradle-$EXPECTED_GRADLE-bin.zip" "$PROPERTIES"
 grep -Fq "distributionSha256Sum=$EXPECTED_DISTRIBUTION_SHA256" "$PROPERTIES"
+(
+  cd "$ANDROID/gradle/wrapper"
+  sha256sum --check gradle-wrapper.jar.sha256
+)
 
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 if [[ -z "$SDK" || ! -d "$SDK/platforms/android-36" ]]; then
