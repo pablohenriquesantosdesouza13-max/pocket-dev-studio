@@ -81,6 +81,8 @@ jobs:
           APK='app/build/outputs/apk/debug/app-debug.apk'
           test -s "$APK"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          unzip -l "$APK" | grep -F 'assets/pocket-dev-studio-web/index.html'
+          unzip -l "$APK" | grep -F 'assets/pocket-dev-studio-web/js/app.js'
           sha256sum "$APK" > app-debug.apk.sha256
 
       - name: Upload debug APK and checksum
