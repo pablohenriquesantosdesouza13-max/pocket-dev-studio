@@ -14,7 +14,7 @@ Estúdio mobile-first para organizar projetos, editar arquivos, visualizar aplic
 ## Integração Codex prevista
 
 - A integração principal usa Codex App Server local, com login oficial ChatGPT por código de dispositivo (`account/login/start`, `type: chatgptDeviceCode`), sem chave OpenAI API.
-- O Android Companion abre a PWA hospedada e fornece a ponte local para o App Server.
+- O Android Companion incorpora a PWA a partir desta pasta `web/` dentro do APK via Gradle e fornece a ponte local para o App Server. A versão Web publicada na HostGator continua independente.
 - Conversas recebem ferramentas de leitura; agentes recebem ferramentas de criação/edição/renomeação/exclusão.
 - Cada mutação via agente passa por um painel de revisão no PWA antes de alterar o projeto. Mudanças aprovadas são serializadas por projeto.
 - O filesystem visto pelo Codex permanece em sandbox `readOnly`; solicitações de alteração direta/expansão de permissões são bloqueadas para evitar mudanças fora do fluxo de aprovação.
