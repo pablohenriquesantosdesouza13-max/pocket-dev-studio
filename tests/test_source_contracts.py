@@ -66,8 +66,11 @@ class PocketDevSourceContracts(unittest.TestCase):
         self.assertIn("never overwrite them with the", self.js)
 
     def test_codex_filesystem_is_read_only(self):
-        self.assertIn('.put("sandbox", "readOnly")', self.server)
+        # thread/start uses SandboxMode (kebab-case); turn/start uses the
+        # SandboxPolicy tagged enum (camelCase). These wire values differ.
+        self.assertIn('.put("sandbox", "read-only")', self.server)
         self.assertIn('.put("type", "readOnly")', self.server)
+        self.assertNotIn('.put("sandbox", "readOnly")', self.server)
 
     def test_direct_file_change_requests_are_declined(self):
         self.assertIn('"item/fileChange/requestApproval"', self.server)
