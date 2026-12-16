@@ -96,6 +96,9 @@ class PocketDevSourceContracts(unittest.TestCase):
         self.assertIn('assetLoader.shouldInterceptRequest(request.url)', self.activity)
         self.assertIn('if (!isMainFrame || sourceOrigin.host != trustedHost || !isTrustedDocument)', self.activity)
 
+    def test_embedded_android_pwa_origin_skips_service_worker_cache(self):
+        self.assertIn("location.hostname!=='appassets.androidplatform.net'", self.js)
+
     def test_android_companion_bundles_the_pwa_during_gradle_build(self):
         self.assertIn('rootProject.projectDir.parentFile.parentFile.resolve("web")', self.gradle)
         self.assertIn('generated/pds-web-assets', self.gradle)
