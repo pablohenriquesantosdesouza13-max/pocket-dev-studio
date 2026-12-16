@@ -64,7 +64,18 @@ jobs:
               missing = sorted(required - names)
               if missing:
                   raise SystemExit("Archive missing required paths: " + ", ".join(missing))
-              z.extractall(os.environ["EXTRACT_DIR"])
+              destination = os.environ["EXTRACT_DIR"]
+              z.extractall(destination)
+              # Python's ZipFile.extractall does not restore Unix executable bits.
+              # Restore only safe permission bits after rejecting symlinks above.
+              for info in z.infolist():
+                  target = os.path.join(destination, *info.filename.rstrip("/").split("/"))
+                  mode = (info.external_attr >> 16) & 0o777
+                  if info.is_dir():
+                      os.makedirs(target, exist_ok=True)
+                      os.chmod(target, mode or 0o755)
+                  elif mode:
+                      os.chmod(target, mode)
           PY
 
       - name: Set up Node.js
