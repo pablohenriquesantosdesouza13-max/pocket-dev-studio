@@ -21,6 +21,7 @@ on:
       - 'tools/apply_codex_android_patch.sh'
       - 'android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha/patches/**'
       - 'tools/validate.sh'
+      - 'web/**'
       - 'tests/**'
       - '.github/workflows/android-companion.yml'
 
