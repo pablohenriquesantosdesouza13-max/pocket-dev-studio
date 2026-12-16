@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: pds-codex-android-arm64
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build-codex-and-apk:
