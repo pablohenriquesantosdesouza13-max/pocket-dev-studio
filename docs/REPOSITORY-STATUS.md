@@ -34,7 +34,7 @@ Last reviewed: 2026-12-16
 4. Gerar APK com runtime integrado e verificar assinatura/hash.
 5. Instalar no Motorola G34 e validar linker, `codex --version`, App Server stdio, helper e Code Mode.
 6. Testar login oficial, `account/read`, threads, chat, ferramentas, sandbox read-only, aprovações e rollback.
-7. Decidir se o Companion carrega a PWA remotamente ou incorpora a PWA no APK antes do teste físico definitivo.
+7. Verificar no APK final que a PWA foi incorporada por `WebViewAssetLoader` e que a interface abre sem rede; testar o service worker e IndexedDB no Motorola G34.
 8. Fazer assinatura release permanente e implantação HostGator somente após aprovação.
 
 Nenhum APK sem runtime deve ser apresentado como Pocket Dev Studio com agente funcional.
