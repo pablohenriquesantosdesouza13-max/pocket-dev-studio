@@ -17,6 +17,14 @@ Data: 16 de dezembro de 2026
 - A PWA está sendo incorporada no APK via `WebViewAssetLoader`, em `https://appassets.androidplatform.net/assets/pocket-dev-studio-web/`. A tarefa de cópia foi migrada para a Variant Sources API do AGP após a primeira tentativa usar um `Provider` rejeitado pelo AGP 9.4. A CI mais recente precisa confirmar o novo build e os arquivos dentro do APK.
 - A PWA embutida não depende da publicação HostGator para os testes Android. O deploy HostGator é apenas para a edição Web pública.
 
+### Ajuste de memória da compilação — 16/12/2026
+
+- A tentativa 14/1 compilou V8 e grande parte do workspace Rust, mas terminou com `SIGKILL` ao gerar o binário `codex-cli`, mesmo com um único processo Cargo. Isso confirma que limitar paralelismo, isoladamente, não foi suficiente para o pico de memória do LTO.
+- A tentativa 14/2 foi iniciada no mesmo commit, mas será substituída pela execução 15 após o ajuste do workflow.
+- Commit `3f9a6ec8b7e78fa7e35bfdf7e98c32d9db29b079`: além de manter um processo de compilação, o container passa a usar LTO desativado, 16 codegen units, sem debuginfo e opt-level 2 no perfil release. O objetivo é reduzir o pico de memória do `rustc` sem trocar o código upstream nem remover componentes.
+- Execução de validação: [GitHub Actions run 49837020231](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/49837020231).
+- O resultado ainda precisa confirmar que o comando Rust recebeu esses overrides e que Codex + Code Mode Host foram realmente gerados.
+
 ## Runtime Codex Android ARM64
 
 - Pipeline dedicada usa a receita oficial Termux fixada no commit `7cee0fbc1a64329584f4c22af6c399b66c1a2897`.
