@@ -103,8 +103,11 @@ class PocketDevSourceContracts(unittest.TestCase):
         self.assertIn('rootProject.projectDir.parentFile.parentFile.resolve("web")', self.gradle)
         self.assertIn('generated/pds-web-assets', self.gradle)
         self.assertIn('pocket-dev-studio-web', self.gradle)
-        self.assertIn('tasks.named("preBuild").configure', self.gradle)
-        self.assertIn('dependsOn(syncPocketDevWebAssets)', self.gradle)
+        self.assertIn('class StagePocketDevWebAssets', self.gradle)
+        self.assertIn('androidComponents {', self.gradle)
+        self.assertIn('onVariants(selector().all())', self.gradle)
+        self.assertIn('variant.sources.assets?.addGeneratedSourceDirectory', self.gradle)
+        self.assertNotIn('android.sourceSets.getByName("main").assets.srcDir', self.gradle)
 
     def test_external_custom_schemes_are_blocked(self):
         self.assertIn('uri.scheme !in setOf("https", "http", "mailto", "tel")', self.activity)
