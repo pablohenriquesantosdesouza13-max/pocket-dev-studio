@@ -1,6 +1,7 @@
 plugins { id("com.android.application") }
 
 dependencies {
+    implementation("androidx.activity:activity:1.13.0")
     implementation("androidx.webkit:webkit:1.18.0")
 }
 
