@@ -22,8 +22,12 @@ index=0
 
 is_android_system_library() {
   case "$1" in
-    libc.so|libdl.so|libm.so|liblog.so|libandroid.so|libz.so|libEGL.so|    libGLESv1_CM.so|libGLESv2.so|libvulkan.so|libjnigraphics.so|    libmediandk.so|libnativewindow.so|libOpenSLES.so|libaaudio.so|    libcamera2ndk.so|libneuralnetworks.so|libsync.so|libamidi.so|    libbinder_ndk.so) return 0 ;;
-    *) return 1 ;;
+    libc.so|libdl.so|libm.so|liblog.so|libandroid.so|libz.so|libEGL.so|libGLESv1_CM.so|libGLESv2.so|libvulkan.so|libjnigraphics.so|libmediandk.so|libnativewindow.so|libOpenSLES.so|libaaudio.so|libcamera2ndk.so|libneuralnetworks.so|libsync.so|libamidi.so|libbinder_ndk.so)
+      return 0
+      ;;
+    *)
+      return 1
+      ;;
   esac
 }
 
