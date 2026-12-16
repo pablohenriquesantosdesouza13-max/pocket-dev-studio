@@ -3,8 +3,13 @@ name: Import and verify Pocket Dev Studio source archive
 on:
   push:
     branches: ["import/**"]
+    paths:
+      - "source-archives/Pocket-Dev-Studio-v3.3.5-alpha-source.zip"
   pull_request:
     branches: [main]
+    paths:
+      - "source-archives/Pocket-Dev-Studio-v3.3.5-alpha-source.zip"
+  workflow_dispatch:
 
 permissions:
   contents: write
