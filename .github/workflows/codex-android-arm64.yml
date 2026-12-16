@@ -34,6 +34,32 @@ jobs:
         with:
           path: pocket-dev-studio
 
+      - name: Free runner disk space for Rusty V8 and Chromium sources
+        run: |
+          set -euo pipefail
+          echo "Disk before cleanup:"
+          df -h /
+          # This job uses the Termux Docker image for the native build and later
+          # installs its own JDK/Android SDK. Remove large host toolchains that
+          # are not needed by the Termux container; restore Android SDK later.
+          sudo rm -rf \
+            /usr/local/lib/android/sdk \
+            /usr/share/dotnet \
+            /opt/ghc \
+            /usr/local/share/powershell \
+            /usr/share/swift \
+            /usr/local/share/chromium \
+            /usr/local/.ghcup
+          sudo apt-get clean
+          docker system prune -af --volumes || true
+          echo "Disk after cleanup:"
+          df -h /
+          AVAILABLE_GB="$(df -BG --output=avail / | tail -n 1 | tr -dc '0-9')"
+          if [[ -z "$AVAILABLE_GB" ]] || (( AVAILABLE_GB < 18 )); then
+            echo "At least 18 GiB of free disk space is required before fetching V8; available: ${AVAILABLE_GB:-unknown} GiB." >&2
+            exit 1
+          fi
+
       - name: Checkout pinned Termux package builder
         uses: actions/checkout@v4
         with:
