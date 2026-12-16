@@ -3,6 +3,7 @@ name: Android Companion build
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha/**'
       - 'tools/build_android_debug.sh'
