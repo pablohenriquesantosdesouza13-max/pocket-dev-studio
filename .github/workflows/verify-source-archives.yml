@@ -102,7 +102,8 @@ jobs:
           set -euo pipefail
           # The review workflow in this repository remains authoritative.
           # The source archive's Android build workflow is imported alongside it.
-          rsync -a "$EXTRACT_DIR/" ./
+          # Keep the existing verifier; add the Android workflow separately through the GitHub API (workflow permission required).
+          rsync -a --exclude='.github/workflows/android-companion.yml' "$EXTRACT_DIR/" ./
           git add -A
           if git diff --cached --quiet; then
             echo "Source tree already imported; no commit needed."
