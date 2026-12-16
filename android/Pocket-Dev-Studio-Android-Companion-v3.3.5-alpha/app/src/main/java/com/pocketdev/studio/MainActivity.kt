@@ -6,10 +6,12 @@ import android.os.Bundle
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import org.json.JSONObject
@@ -19,9 +21,11 @@ class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var runtime: CodexRuntime
     private val executor = Executors.newCachedThreadPool()
-    private val trustedHost = "pablolab.com.br"
-    private val appPath = "/pocket-dev-studio/"
-    private val appUrl = "https://pablolab.com.br/pocket-dev-studio/"
+    private val trustedHost = "appassets.androidplatform.net"
+    private val appPath = "/assets/pocket-dev-studio-web/"
+    private val appOrigin = "https://$trustedHost"
+    private val appUrl = "$appOrigin$appPath"
+    private lateinit var assetLoader: WebViewAssetLoader
     private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,6 +41,10 @@ class MainActivity : ComponentActivity() {
             }
         })
         runtime = CodexRuntime(this) { event -> sendEvent(event) }
+        assetLoader = WebViewAssetLoader.Builder()
+            .setDomain(trustedHost)
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
         webView = WebView(this)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
@@ -74,6 +82,11 @@ class MainActivity : ComponentActivity() {
 
         installMainFrameBridge()
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                return assetLoader.shouldInterceptRequest(request.url)
+                    ?: super.shouldInterceptRequest(view, request)
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 val isTrustedAppPage = uri.scheme == "https" &&
@@ -138,7 +151,7 @@ class MainActivity : ComponentActivity() {
         check(WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
             "Este WebView não oferece ponte segura de mensagens; atualize Android System WebView."
         }
-        WebViewCompat.addWebMessageListener(webView, "PDSBridge", setOf("https://pablolab.com.br")) { view, message, sourceOrigin, isMainFrame, replyProxy ->
+        WebViewCompat.addWebMessageListener(webView, "PDSBridge", setOf(appOrigin)) { view, message, sourceOrigin, isMainFrame, replyProxy ->
             val currentUri = runCatching { Uri.parse(view.url.orEmpty()) }.getOrNull()
             val isTrustedDocument = currentUri?.scheme == "https" &&
                 currentUri.host == trustedHost &&
@@ -163,7 +176,7 @@ class MainActivity : ComponentActivity() {
         WebViewCompat.addDocumentStartJavaScript(
             webView,
             "window.PDSBridge.onmessage=function(event){try{var r=JSON.parse(event.data);window.PDSNativeCallbacks&&window.PDSNativeCallbacks.resolve(r.id,r.payload);}catch(e){console.error('Resposta nativa inválida',e);}};window.PocketDevNative={invoke:function(id,method,payload){window.PDSBridge.postMessage(JSON.stringify({id:id,method:method,payload:payload||{}}));}};",
-            setOf("https://pablolab.com.br")
+            setOf(appOrigin)
         )
     }
 
