@@ -1,4 +1,5 @@
 import org.gradle.api.DefaultTask
+import java.io.File
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.OutputDirectory
@@ -22,7 +23,7 @@ abstract class StagePocketDevWebAssets : DefaultTask() {
         val destination = outputDirectory.get().asFile.resolve("pocket-dev-studio-web")
         project.delete(outputDirectory.get().asFile)
         source.walkTopDown().forEach { file ->
-            val relative = source.toPath().relativize(file.toPath()).toString().replace('\\\\', '/')
+            val relative = source.toPath().relativize(file.toPath()).toString().replace(File.separatorChar, '/')
             if (relative == "README.md" || relative == "docs" || relative.startsWith("docs/")) {
                 return@forEach
             }
