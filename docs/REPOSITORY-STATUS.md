@@ -1,36 +1,38 @@
 # Repository status
 
-Last reviewed: 2026-12-15
+Last reviewed: 2026-12-16
 
 ## Importação 3.3.5-alpha
 
-- Repositório privado existente, branch principal `main`.
-- Criada branch `import/v3.3.5-alpha-source` a partir de `main`.
-- Registrado o SHA-256 esperado do arquivo-fonte 3.3.5-alpha.
-- **O ZIP binário completo ainda não foi enviado ao repositório.** O arquivo de texto em `source-archives/` é somente um ponteiro/checksum, não o conteúdo do ZIP.
-- A tentativa anterior de importar a baseline Android 3.2.0 está encerrada sem merge.
-- O pacote completo 3.3.5-alpha deve ser enviado pelo GitHub Web ou Git LFS, extraído e revisado antes do PR de importação final.
+- O ZIP verdadeiro `source-archives/Pocket-Dev-Studio-v3.3.5-alpha-source.zip` está presente na branch `import/v3.3.5-alpha-source`.
+- O GitHub Actions confirmou o SHA-256 esperado: `045458e4f4ad4a208e0de7025fafc9b9df3659773500140008a2f5da425e2ccf`.
+- `unzip -t` passou, a inspeção de caminhos rejeita path traversal e symlinks, e a extração segura foi aprovada.
+- Os testes Node e Python passaram na validação do workflow de importação: 15 testes Node e 63 testes Python.
+- A árvore-fonte 3.3.5-alpha foi importada na branch dedicada, sem alterações em `main`.
+- O workflow Android Companion será adicionado separadamente através da API do GitHub devido à permissão especial para criar arquivos em `.github/workflows/`.
 
-## Estado técnico conhecido da versão 3.3.5-alpha
+## Estado técnico conhecido
 
-O relatório local dessa versão indica 78 testes automatizados aprovados (15 Node + 63 Python) e compilação isolada de quatro classes Kotlin contra stubs mínimos. Isso não equivale a um build Android completo.
+- O relatório original registra 78 testes automatizados aprovados (15 Node + 63 Python) e quatro classes Kotlin compiladas contra stubs mínimos.
+- Isso não equivale a um build Android completo ou teste físico.
+- O Gradle Wrapper completo (scripts e JAR) ainda não existe no pacote importado.
+- O runtime Codex Android ARM64 real e suas bibliotecas não estão presentes no ZIP; o empacotador apenas prepara e valida artefatos fornecidos.
+- Nenhum APK foi gerado ou testado nesta etapa.
 
-## Pendências técnicas
+## Pendências
 
-1. Completar Gradle Wrapper e executar build real com Android SDK.
-2. Compilar Codex e codex-code-mode-host genuínos para Android ARM64 usando receita reprodutível baseada no Termux, com versões fixadas.
-3. Auditar ELF, linker, dependências, SONAME, bibliotecas privadas e SHA-256 de binários reais.
-4. Gerar e verificar APK debug; depois testar instalação e inicialização em Android ARM64.
-5. Validar App Server stdio, helper Code Mode, login oficial por código, account/read, threads, mensagens e ferramentas em aparelho.
-6. Testar WebView, seletor de arquivos, persistência, backup/restore, aprovação/recusa e rollback.
-7. Rever o acoplamento da URL PWA à HostGator e a origem permitida na WebView.
-8. Configurar assinatura release segura, sem adicionar keystore ao Git.
-9. Fazer teste final no Motorola G34 e somente então preparar publicação.
+1. Executar o workflow de build Android com Android SDK e Gradle fixados.
+2. Corrigir eventuais erros reais de Gradle, AGP, Kotlin, manifest ou dependências.
+3. Compilar Codex e codex-code-mode-host para Android ARM64 usando processo reprodutível baseado na receita Termux, com commit e dependências fixados.
+4. Auditar ELF, linker, DT_NEEDED, SONAME, bibliotecas privadas e SHA-256 dos binários reais.
+5. Empacotar runtime real, gerar APK debug, verificar assinatura e instalar em aparelho Android ARM64.
+6. Validar App Server stdio, helper Code Mode, login ChatGPT por código, account/read, threads, mensagens e ferramentas no aparelho.
+7. Testar WebView, seletor de arquivos, persistência, backup/restore, aprovação/recusa, rollback e preview.
+8. Rever URL/origens da PWA e publicar somente após testes.
+9. Preparar assinatura release segura e testar no Motorola G34.
 
-## Acceptance gate
+## Critério de aceite
 
-Nenhum release pode ser rotulado como pronto até que CI conclua build Android real e o Companion passe por teste físico ARM64 com login, chat, helper, ferramentas, aprovação/recusa, persistência e preview.
+Não declarar release estável até que CI complete o build Android real e o app funcione em aparelho ARM64 com login, chat, helper, chamadas de ferramentas, aprovação/recusa, persistência e preview.
 
-## Limites dos checks atuais
-
-A verificação de archive record checa apenas a existência do registro e seu hash esperado declarado. Ela NÃO valida o arquivo ZIP binário nem a árvore de fontes. O ZIP real precisa ser enviado e verificado (SHA-256 + `unzip -t`) no workflow.
+A validação do ZIP e os testes de fonte não comprovam runtime Codex nem APK funcional.
