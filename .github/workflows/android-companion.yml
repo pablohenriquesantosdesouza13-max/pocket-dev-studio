@@ -59,6 +59,13 @@ jobs:
           python3 web/docs/validate_release.py
           python3 -m unittest discover -s tests -p 'test_*.py' -v
 
+      - name: Verify Gradle Wrapper integrity
+        run: |
+          set -euo pipefail
+          cd android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha/gradle/wrapper
+          sha256sum --check gradle-wrapper.jar.sha256
+          test -x ../../gradlew
+
       - name: Build and lint debug Companion
         working-directory: android/Pocket-Dev-Studio-Android-Companion-v3.3.5-alpha
         run: ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:lintDebug
