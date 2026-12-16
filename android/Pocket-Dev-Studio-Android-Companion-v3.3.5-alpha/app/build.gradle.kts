@@ -1,22 +1,53 @@
-import org.gradle.api.tasks.Sync
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
 
 plugins { id("com.android.application") }
 
-val repositoryWebDirectory = rootProject.projectDir.parentFile.parentFile.resolve("web")
-val generatedWebAssetsDirectory = layout.buildDirectory.dir("generated/pds-web-assets")
+abstract class StagePocketDevWebAssets : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val sourceDirectory: DirectoryProperty
 
-android.sourceSets.getByName("main").assets.srcDir(generatedWebAssetsDirectory)
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
 
-val syncPocketDevWebAssets = tasks.register<Sync>("syncPocketDevWebAssets") {
-    from(repositoryWebDirectory) {
-        exclude("README.md")
-        exclude("docs/**")
+    @TaskAction
+    fun stageAssets() {
+        val source = sourceDirectory.get().asFile
+        val destination = outputDirectory.get().asFile.resolve("pocket-dev-studio-web")
+        project.delete(outputDirectory.get().asFile)
+        source.walkTopDown().forEach { file ->
+            val relative = source.toPath().relativize(file.toPath()).toString().replace('\\\\', '/')
+            if (relative == "README.md" || relative == "docs" || relative.startsWith("docs/")) {
+                return@forEach
+            }
+            val target = if (relative.isEmpty()) destination else destination.resolve(relative)
+            if (file.isDirectory) {
+                target.mkdirs()
+            } else {
+                target.parentFile.mkdirs()
+                file.copyTo(target, overwrite = true)
+            }
+        }
     }
-    into(generatedWebAssetsDirectory.map { it.dir("pocket-dev-studio-web") })
 }
 
-tasks.named("preBuild").configure {
-    dependsOn(syncPocketDevWebAssets)
+val repositoryWebDirectory = rootProject.projectDir.parentFile.parentFile.resolve("web")
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        val taskName = "stage${variant.name.replaceFirstChar { it.uppercase() }}PocketDevWebAssets"
+        val stageTask = tasks.register<StagePocketDevWebAssets>(taskName) {
+            sourceDirectory.set(repositoryWebDirectory)
+            outputDirectory.set(layout.buildDirectory.dir("generated/pds-web-assets/${variant.name}"))
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(stageTask) { it.outputDirectory }
+    }
 }
 
 dependencies {
