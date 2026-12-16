@@ -21,11 +21,15 @@ Estúdio mobile-first para organizar projetos, editar arquivos, visualizar aplic
 
 ## Estado real de entrega
 
-**Esta é uma base de código alpha, não uma release Android pronta.** A estratégia de execução no armazenamento gravável foi descartada: Android 10+ exige que o código nativo executável venha incorporado ao APK. O Companion agora usa `jniLibs/arm64-v8a`, verifica os arquivos extraídos em `nativeLibraryDir` por SHA-256 e prepara caminho explícito para o helper Code Mode. O patch upstream do helper foi testado em fixture, mas ainda não foi integrado em um build Codex Android real.
+**A base continua alpha; ainda não existe uma versão Android pronta com agente funcional.** Um primeiro APK debug do Companion foi compilado, passou no lint e teve assinatura verificada, mas não continha Codex ARM64 e não deve ser tratado como release.
 
-A validação desta sessão aprovou 78 testes automatizados (15 Node + 63 Python), a validação estrutural da PWA e a compilação isolada de quatro classes Kotlin contra stubs. Não havia Gradle nem Android SDK no ambiente; portanto, nenhum APK foi compilado. Também faltam binários Codex Android ARM64, login real, App Server/helper funcionais e testes de sandbox no Motorola G34.
+O Gradle Wrapper oficial 9.6.0 está incluído e verificado por checksum. O Companion está sendo ajustado para incorporar esta pasta `web/` ao APK usando a Variant Sources API do Android Gradle Plugin e carregar a interface pela origem local segura `WebViewAssetLoader`. A primeira implementação da tarefa de assets foi rejeitada pelo AGP 9.4; a API foi corrigida e a nova CI precisa confirmar a compilação e a presença dos assets no APK.
 
-Os testes estáticos e de backup não substituem navegação real na interface, compilação Android, execução do App Server ou testes de OAuth.
+O ZIP-fonte foi validado no GitHub Actions. A validação de fonte mais recente reportou 15 testes Node e 63 testes Python aprovados. Isso não substitui build Android, runtime real ou teste no aparelho.
+
+A pipeline do runtime está compilando os dois executáveis verdadeiros — `codex` e `codex-code-mode-host` — com a receita Termux fixada, incluindo Rusty V8 e as dependências nativas. Ainda não há binários ARM64 aprovados, manifesto de hashes real, App Server iniciado, login confirmado nem execução de Code Mode no Motorola G34.
+
+A PWA embutida permitirá testar o Companion sem publicar primeiro na HostGator. A versão Web pública continua independente.
 
 ## Publicação web
 
