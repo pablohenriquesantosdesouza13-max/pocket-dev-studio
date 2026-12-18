@@ -1,43 +1,39 @@
 # Pocket Dev Studio — continuidade entre conversas
 
-Atualizado: 17/12/2026 23:58 BRT (America/Sao_Paulo)
+Atualizado: 18/12/2026 00:01 BRT (America/Sao_Paulo)
 
 ## Identificação
 - Repositório: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio
 - Branch: `import/v3.3.5-alpha-source`
-- Head anterior à segunda restauração: `da548cd896912c9c884fcb48daf7ab301bfd436a`
-- Fonte íntegra para restaurar o projeto Android: `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`
-- PR #2 permanece aberto e Draft contra `main`.
+- Commit de restauração da implementação: `c2c48c7ee6f75b365906b1b176254dc68bf11a10`
+- PR #2: aberto, Draft, base `main`.
 
-## Incidentes de integridade detectados e correções
-1. Os commits de documentação `44084efe`, `49feb8ab` e `3e86c7b` foram criados sem `base_tree_sha`; a branch ficou com apenas quatro entradas e perdeu aplicação, workflows, scripts e assets.
-2. A primeira restauração `dbe6d328ec2543e9879e50dfd2d700e898f763c8` usou a árvore íntegra `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`.
-3. O importador #50 foi acionado porque o ZIP-fonte entrou no diff. Validou o ZIP e criou `da548cd896912c9c884fcb48daf7ab301bfd436a`, mas reimportou o código-fonte original e substituiu 13 arquivos customizados Android/CI.
-4. A comparação de árvores identificou os 13 caminhos; esta segunda restauração reaplica a árvore íntegra de `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`. O ZIP já está presente e não é alterado nesta correção.
+## Integridade e recuperação
+Os commits `44084efe`, `49feb8ab` e `3e86c7b` haviam deixado a branch com quatro entradas porque as árvores foram criadas sem `base_tree_sha`. A primeira restauração `dbe6d328` foi parcialmente revertida quando o importador #50 reimportou o ZIP original e alterou 13 arquivos Android/CI. A segunda restauração `c2c48c7ee6f75b365906b1b176254dc68bf11a10` reaplicou a árvore íntegra de `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`.
 
-**Nunca criar tree sem base:** usar sempre o tree SHA do head atual em `create_tree(base_tree_sha=...)`. Após qualquer commit, verificar o branch ref e a contagem/caminhos da árvore.
+Verificado após a segunda restauração: 104 entradas na árvore, 67 blobs; workflows, código Android, PWA e scripts presentes. Confirmados `tools/audit_android_runtime.py`, `.github/workflows/codex-android-arm64.yml` e `CodexRuntime.kt`.
 
-## Estado CI verificado às 23:58 BRT antes da segunda restauração
-- Integrated #17 (`50196767940`): `cancelled` no step 6 quando o #18 assumiu o grupo de concorrência; sem artifacts.
-- Integrated #18 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213351690), SHA `dbe6d328ec2543e9879e50dfd2d700e898f763c8`): `in_progress`, step 3 (limpeza de disco); sem artifacts.
-- Companion #74 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213358769), mesmo SHA): `in_progress`; JDK e SDK 36 passaram; Gradle 9.6 em setup.
-- Companion #75 (`50213388199`, SHA `da548cd896912c9c884fcb48daf7ab301bfd436a`): `action_required`; não é resultado de build.
-- Import #50 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213351685)): `success`, mas reimportou o ZIP e reverteu 13 arquivos Android/CI, que estão sendo restaurados.
+**Regra obrigatória:** sempre criar tree com `base_tree_sha` do head atual e conferir ref/tree após cada escrita. O ZIP-fonte não deve ser alterado; sua reimportação substitui as correções Android customizadas.
 
-## Estado técnico de base
+## Estado CI às 00:01 BRT
+- Integrated #17 (`50196767940`): `cancelled`, step 6; sem artifacts.
+- Integrated #18 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213351690), SHA `dbe6d328ec2543e9879e50dfd2d700e898f763c8`): `in_progress`; steps 1–5 passaram; step 6 de compilação Termux ativo. Sem artifacts. Logs retornam 404 `BlobNotFound`.
+- Integrated #19 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213862490), SHA `c2c48c7ee6f75b365906b1b176254dc68bf11a10`): `pending`, sem job criado; aguarda concorrência.
+- Companion #74 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213358769)): `success`; build, lint, assinatura debug e upload passaram. Artifact Companion/PWA: 2.571.695 bytes; SHA-256 `409edd5ca7167175a0209b98ac977c70cdedf5a3ee94e5c28a5eaf58d2371194`. Sem runtime Codex.
+- Companion #75 (`50213388199`): `action_required`; não tratar como resultado de build.
+- Import #50 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213351685)): sucesso na verificação/importação do ZIP; reverteu 13 arquivos Android/CI, depois restaurados em `c2c48c7ee6f75b365906b1b176254dc68bf11a10`.
+
+## Base técnica confirmada
 - Run #16 compilou Codex 0.177.4 e Code Mode Host ARM64; pacote `codex_0.177.4-1_aarch64.deb`.
-- Empacotador passou em ELF64/AArch64/ET_DYN-PIE, linker Android, SONAME, DT_NEEDED e SHA-256.
-- Commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76` inclui correção de permissão SDK, `tools/audit_android_runtime.py`, auditoria explícita e upload antecipado.
-- Companion #73 passou e gerou APK Companion/PWA, sem Codex. Não entregar como APK final.
+- Empacotador passou em ELF64/AArch64/ET_DYN-PIE, linker Android, SONAME, `DT_NEEDED` e SHA-256.
+- Commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76` inclui correção do Android SDK, script de auditoria ELF e upload antecipado.
+- Nenhum APK Companion #73/#74 substitui o APK integrado.
 
 ## Próximo passo
-1. Verificar branch e tree após esta restauração.
-2. Consultar workflows #18/#74 e quaisquer novos runs disparados pela correção.
-3. Aguardar compilação integrada, depois auditar ELF, bundle, APK, lint, assinatura debug e conteúdo interno.
-4. Só com APK integrado aprovado, solicitar instalação, login oficial e teste no Motorola G34.
+Aguardar #18/#19. Não iniciar build manual duplicado. Quando houver conclusão, examinar logs, artifact antecipado, relatório ELF, manifesto, APK, lint, assinatura e conteúdo. Só após APK integrado aprovado pedir instalação, login oficial e teste no Motorola G34.
 
-## Autonomia e limites
-O usuário autorizou avançar automaticamente nas etapas reversíveis. Não iniciar builds duplicados; não tratar `in_progress` como sucesso. Manter PR #2 Draft, sem merge, release, secrets, keystore ou deploy. Teste físico, login oficial e publicação dependem do usuário.
+## Limites e autonomia
+O usuário autorizou avançar nas etapas reversíveis. Manter PR #2 Draft; não fazer merge, release, secrets, keystore ou deploy. Teste físico, login oficial e publicação dependem do usuário.
 
 ## Automação
-A automação **Avançar Pocket Dev Studio** permanece ativa. Em cada execução: verificar branch, workflows, jobs, logs e artifacts atuais; avançar gates permitidos; atualizar estes três documentos antes da mensagem, mesmo sem progresso. A agenda executa verificações horárias, não trabalho contínuo entre execuções.
+A automação **Avançar Pocket Dev Studio** permanece ativa. Cada execução verifica branch, workflows, jobs, logs e artifacts, avança os gates permitidos e sincroniza estes três documentos antes da mensagem. Ela agenda verificações horárias; não executa trabalho contínuo entre elas.
