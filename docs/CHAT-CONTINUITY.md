@@ -5,7 +5,7 @@ Atualizado: 18/12/2026 22:55 (America/Sao_Paulo)
 ## Identificação do projeto
 - Repositório: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio
 - Branch de trabalho: `import/v3.3.5-alpha-source`
-- Head confirmado neste checkpoint: `44084efe167e282986c27ff68f392be00b556b12`
+- Head confirmado neste checkpoint: `49feb8ab48fa74684c913badaeb7fa0f73b3f3bd`
 - PR: #2, permanece Draft e aberto contra `main`.
 - Não fazer merge em `main`, não publicar release e não marcar o projeto como pronto sem os gates e teste físico.
 
