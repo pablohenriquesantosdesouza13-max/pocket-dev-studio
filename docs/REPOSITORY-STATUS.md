@@ -23,9 +23,10 @@ Last reviewed: 2026-12-16
 - Codex `0.177.4` e SHA-256 da fonte fixados.
 - Patch PDS `CODEX_CODE_MODE_HOST_PATH` entregue na pasta de patches de nível superior do pacote Termux, conforme o mecanismo oficial.
 - Coletor resolve dependências `DT_NEEDED` e copia apenas bibliotecas privadas necessárias.
-- **Etapa 1 — compilação ARM64: concluída** na execução [#16](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/49877869962), commit `8d5c0d4f08c745cbd69a9d50d6c794c8f7963070`. O builder Termux concluiu a compilação release de `codex` e `codex-code-mode-host`; gerou `codex_0.177.4-1_aarch64.deb`. A etapa de extração confirmou exatamente um binário `bin/codex` e um `bin/codex-code-mode-host`, ambos não vazios.
-- A execução completa do workflow falhou depois, no passo `Set up Android SDK`, com `EACCES: permission denied, mkdir '/usr/local/lib/android/sdk'`. Essa falha posterior não altera o resultado aprovado da Etapa 1; não foi corrigida nesta etapa.
-- A Etapa 2 (auditoria ELF64/AArch64, PIE, linker Android, dependências e SHA-256) ainda não foi executada.
+- **Etapa 1 — compilação ARM64: concluída** na execução [#16](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/49877869962), commit `8d5c0d4f08c745cbd69a9d50d6c794c8f7963070`. O builder Termux concluiu a compilação release de `codex` e `codex-code-mode-host`; gerou `codex_0.177.4-1_aarch64.deb`. A extração confirmou exatamente um binário de cada tipo, ambos não vazios.
+- **Etapa 2 — auditoria estática ELF: validada** na mesma execução: a etapa `Prepare Android APK runtime bundle` concluiu com `PASS`. O empacotador exige ELF64/AArch64/ET_DYN (PIE), interpretador `/system/bin/linker64`, SONAME consistente para bibliotecas privadas, resolução integral de `DT_NEEDED` e SHA-256 dos binários e bibliotecas no manifesto.
+- **Correção da falha posterior no Android SDK:** os logs mostraram que a limpeza apagava `/usr/local/lib/android/sdk` e o instalador não conseguia recriar a pasta. No commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`, o workflow recria a pasta com propriedade do usuário `runner` antes de chamar `android-actions/setup-android`.
+- Foi acrescentado `tools/audit_android_runtime.py`, um passo explícito para gerar `codex-runtime-elf-audit.txt` e um upload antecipado do pacote/manifesto/bibliotecas. A revalidação da auditoria e da correção do SDK está na execução [#17](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940), commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`.
 
 ## Próximos gates
 
