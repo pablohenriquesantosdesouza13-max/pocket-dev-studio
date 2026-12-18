@@ -1,6 +1,6 @@
 # Repository status
 
-Last reviewed: 2026-12-16
+Last reviewed: 2026-12-17
 
 ## Importação 3.3.5-alpha
 
@@ -13,8 +13,9 @@ Last reviewed: 2026-12-16
 
 - JDK 17, Android SDK 36, Build Tools 36.0.0 e Gradle 9.6.0 provisionados em CI.
 - Wrapper oficial Gradle 9.6.0 e hashes do JAR/distribuição incluídos.
-- Um APK debug anterior passou `assembleDebug`, `lintDebug` e `apksigner verify`, mas não contém Codex nem a integração final da PWA embutida.
-- A PWA será incorporada via tarefa Gradle de assets gerados registrada em `variant.sources.assets.addGeneratedSourceDirectory`; a primeira versão usava o SourceSet API antigo e foi rejeitada pelo AGP 9.4. A correção Variant API está aguardando CI.
+- O workflow Android Companion [#63](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196894490) passou no commit `f3868aea75b77cd925cb977ebd99f2084f2a11fc`: SDK setup, instalação do SDK 36, Gradle 9.6.0, contratos/testes, `assembleDebug`, `lintDebug`, `apksigner verify` e inspeção dos assets PWA no APK.
+- O artifact Companion #63 é apenas APK-base com PWA; ele **não contém o runtime Codex**, pois é um workflow separado. Não entregar como APK integrado.
+- A PWA é incorporada via tarefa Gradle de assets gerados registrada em `variant.sources.assets.addGeneratedSourceDirectory`, com bridge WebView via `WebViewAssetLoader`.
 - A bridge WebView usa a origem local `appassets.androidplatform.net`, restrita ao frame principal. A publicação HostGator não é requisito para abrir o APK de teste.
 
 ## Runtime Codex Android ARM64
@@ -30,10 +31,10 @@ Last reviewed: 2026-12-16
 
 ## Próximos gates
 
-1. Auditar os binários ELF64/AArch64, PIE, interpretador Android, `DT_NEEDED`, SONAME e SHA-256.
-2. Preparar e validar o runtime pelo empacotador PDS; gerar APK com Codex e PWA embutidos.
-3. Build/lint/apksigner CI verde e teste de que APK contém os assets PWA.
-4. Teste físico Motorola G34: iniciar Codex e helper, App Server stdio, login, chat, ferramentas, sandbox read-only, aprovações, backup/restore e persistência.
-5. Assinatura release permanente guardada em segredo e publicação HostGator, somente após aprovação.
+1. Aguardar a execução integrada [#17](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940), atualmente na compilação Termux, e confirmar o passo explícito `Audit Android ARM64 ELF, linker, dependencies and SHA-256` e o artifact antecipado.
+2. Confirmar APK integrado com runtime Codex + Code Mode Host + PWA, Gradle build/lint, apksigner e inspeção de conteúdo. O APK do workflow Companion #63 não serve como substituto.
+3. Entregar o APK integrado para instalação e validação no Motorola G34: linker, `codex --version`, App Server stdio, helper Code Mode, login oficial e chat.
+4. Comprovar chamadas de ferramentas, sandbox read-only, aprovações/recusas, rollback, backup/restore, persistência e seletor de arquivos no aparelho.
+5. Somente após os testes físicos: assinatura release permanente guardada em segredo e publicação HostGator, mediante aprovação do mantenedor.
 
 O PR nº 2 permanece Draft. Nenhum merge em `main` e nenhum rótulo de release pronto antes dos gates acima.
