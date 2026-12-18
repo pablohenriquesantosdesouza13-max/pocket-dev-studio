@@ -1,6 +1,6 @@
 # Pocket Dev Studio — continuidade entre conversas
 
-Atualizado: 17/12/2026 (America/Sao_Paulo)
+Atualizado: 17/12/2026 22:03 (America/Sao_Paulo)
 
 ## Identificação do projeto
 - Repositório: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio
@@ -19,8 +19,10 @@ Atualizado: 17/12/2026 (America/Sao_Paulo)
 ## Execução integrada em andamento
 - Run #17: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940
 - Commit do workflow: `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`
-- Última consulta: workflow `in_progress`; etapas de checkout e limpeza passaram; etapa `Build Codex and Code Mode Host with official Termux package builder` estava `in_progress`; ainda sem artifacts nessa consulta.
-- Não iniciar outro build integrado enquanto esse run estiver ativo.
+- Última consulta em 17/12/2026 às 22:03 BRT: workflow `in_progress`; steps 1–5 passaram; step 6 `Build Codex and Code Mode Host with official Termux package builder` continua `in_progress`; ainda sem artifacts nessa consulta.
+- A execução integrada permanece run #17 ID `50196767940`, SHA `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`. Não iniciar outra execução enquanto esta estiver ativa.
+- Run Android Companion #66: ID `50197473991`, commit `7d37ca3856fd683eaf0e48963bcdb57a4f04093b`; setup SDK, Android SDK 36, Gradle e validações concluíram; step `Build and lint debug Companion` estava `in_progress`. É workflow independente e não inclui Codex; não confundir com o APK integrado.
+- Não iniciar outro build integrado enquanto o run #17 estiver ativo.
 - Depois da compilação, a mesma execução deve extrair os binários, preparar o bundle, executar o relatório ELF explícito, fazer upload antecipado e continuar no Android SDK, Gradle, APK, lint, assinatura e upload final.
 
 ## Próximo gate
@@ -43,7 +45,9 @@ O usuário autorizou o assistente a escolher e executar o próximo gate técnico
 - Automação ativa: `Automation_648a34186cc48191b04f7055c180baa8`
 - Título: **Avançar Pocket Dev Studio**
 - Modo: verificação condicional recorrente, no máximo uma vez por hora, fuso `America/Sao_Paulo`.
-- Ela deve permanecer silenciosa quando o workflow estiver ativo sem mudança e agir quando o estado mudar; não substitui a verificação direta durante uma conversa.
+- Agenda horária (no máximo uma execução por hora), fuso `America/Sao_Paulo`; próxima verificação prevista para 22:47:45 BRT.
+- Instruções atualizadas: a cada execução, conferir GitHub, agir nos próximos passos tecnicamente permitidos e enviar uma atualização breve mesmo que não haja avanço. Se não houver mudança, informar qual etapa continua ativa sem inventar progresso.
+- Antes de cada mensagem automática, atualizar este arquivo, `docs/REPOSITORY-STATUS.md` e `DEVELOPMENT-STATUS.md` com commit, run, estado, evidências e próxima ação.
 
 ## Instrução para um novo chat
 Começar lendo este arquivo, `docs/REPOSITORY-STATUS.md` e `DEVELOPMENT-STATUS.md`. Em seguida consultar diretamente o status atual da branch e da execução integrada #17 (ou qualquer execução mais recente que a substitua). Não pedir ao usuário para repetir essas informações.
