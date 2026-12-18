@@ -13,6 +13,7 @@ Data: 17 de dezembro de 2026
 - JDK 17, Android SDK 36, Build Tools 36.0.0 e Gradle 9.6.0 já foram configurados no GitHub Actions.
 - A migração de `onBackPressed` para AndroidX `OnBackPressedDispatcher` corrigiu o erro lint de navegação preditiva do Android 16.
 - O workflow Android Companion #63 passou em 17/12/2026: SDK setup, Android SDK 36, Gradle 9.6.0, testes de contrato, `assembleDebug`, `lintDebug`, `apksigner verify` e inspeção dos assets PWA no APK. Artifact: [run #63](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196894490). **Esse APK continua sendo apenas o Companion com PWA; não contém runtime Codex integrado.**
+- A revalidação Android Companion #66 [run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50197473991), commit `7d37ca3856fd683eaf0e48963bcdb57a4f04093b`, passou por SDK setup, SDK 36, Gradle e validações; na última consulta ainda executava `Build and lint debug Companion`. É independente e não contém Codex integrado.
 - O Gradle Wrapper oficial 9.6.0 está incluído (`gradlew`, `gradlew.bat`, JAR) com SHA-256 do JAR e da distribuição fixados.
 - A PWA está sendo incorporada no APK via `WebViewAssetLoader`, em `https://appassets.androidplatform.net/assets/pocket-dev-studio-web/`. A tarefa de cópia foi migrada para a Variant Sources API do AGP após a primeira tentativa usar um `Provider` rejeitado pelo AGP 9.4. A CI mais recente precisa confirmar o novo build e os arquivos dentro do APK.
 - A PWA embutida não depende da publicação HostGator para os testes Android. O deploy HostGator é apenas para a edição Web pública.
@@ -33,7 +34,7 @@ Data: 17 de dezembro de 2026
 - **Etapa 2 — validação ELF estática concluída no empacotador:** a etapa `Prepare Android APK runtime bundle` passou no run #16. Foram verificadas características ELF64/AArch64/ET_DYN, interpretador Android `/system/bin/linker64`, SONAME, fechamento de dependências e hashes SHA-256 no manifesto.
 - A falha de SDK foi corrigida no commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`: o workflow recria `/usr/local/lib/android/sdk` com propriedade do usuário `runner`. O Companion #63 confirmou setup e instalação do SDK sem erro e concluiu o build independente.
 - Criados `tools/audit_android_runtime.py`, etapa dedicada de relatório ELF e upload antecipado do pacote/runtime para evidência reproduzível.
-- **Revalidação integrada:** [run #17](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940), commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`, segue em andamento e estava na etapa de compilação do Codex/Code Mode Host na última consulta.
+- **Revalidação integrada:** [run #17](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940), commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`; na última consulta (17/12/2026 22:03 BRT), steps 1–5 passaram e a etapa de compilação Codex/Code Mode Host (step 6) permanecia `in_progress`, sem artifact ainda.
 - Ainda falta confirmar artifact da auditoria e APK integrado com Codex + Code Mode Host + PWA, além de instalar/testar em Android real.
 
 ## Autonomia e continuidade
@@ -41,7 +42,7 @@ Data: 17 de dezembro de 2026
 - O assistente deve consultar o estado real dos workflows e artefatos antes de escolher o próximo gate; nunca iniciar build duplicado se houver execução ativa no mesmo pipeline.
 - Quando um gate passa, avançar automaticamente para o próximo gate tecnicamente permitido, sem pedir confirmação para tarefas reversíveis dentro da branch de desenvolvimento.
 - Ao falhar, ler logs, aplicar somente a correção mínima relacionada ao erro comprovado e reexecutar. Não esconder falhas nem considerar execução em andamento como sucesso.
-- Atualizar este arquivo e `docs/REPOSITORY-STATUS.md` a cada marco concluído, registrando commit, run, evidência e bloqueios.
+- Atualizar este arquivo, `docs/REPOSITORY-STATUS.md` e `docs/CHAT-CONTINUITY.md` em cada mensagem enviada ao usuário e em cada marco, mantendo commit, run, evidências, estado e próximo gate consistentes. A automação está configurada para enviar uma atualização breve a cada verificação horária, inclusive quando não houver avanço; nesse caso, deve dizer que não houve mudança e identificar a etapa ativa.
 - Manter o PR #2 Draft, não fazer merge em `main`, não publicar release e não criar/usar secrets ou keystore por conta própria.
 - Teste físico, login oficial, credenciais, assinatura release e publicação HostGator dependem do mantenedor; preparar instruções e solicitar ação apenas nesses pontos.
 
