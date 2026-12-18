@@ -1,22 +1,25 @@
 # Repository status
 
-Last reviewed: 18/12/2026 00:02 BRT (America/Sao_Paulo)
+Last reviewed: 18/12/2026 00:03 BRT (America/Sao_Paulo)
 Branch: `import/v3.3.5-alpha-source`
-Implementation restoration commit: `c2c48c7ee6f75b365906b1b176254dc68bf11a10`
-Documentation checkpoint parent: `2203ede07232b8bca57040c0aa910b273a543b5b`
+Implementation restoration: `c2c48c7ee6f75b365906b1b176254dc68bf11a10`
+Companion workflow trigger adjustment: `3fb903d5897ac5cee6b52069580599fc16b597c4`
 
 ## Branch integrity
 
-Prior documentation commits (`44084efe`, `49feb8ab`, `3e86c7b`) created Git trees without `base_tree_sha`, reducing the branch to four entries. Source-import run #50 re-imported the original ZIP after the first restoration and replaced 13 customized Android/CI files. Commit `c2c48c7ee6f75b365906b1b176254dc68bf11a10` restored the intact implementation tree from `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`.
+Prior documentation commits (`44084efe`, `49feb8ab`, `3e86c7b`) created trees without `base_tree_sha`, reducing the branch to four entries. Source-import run #50 re-imported the original ZIP and replaced 13 customized Android/CI files. Commit `c2c48c7ee6f75b365906b1b176254dc68bf11a10` restored the intact implementation tree from `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`.
 
-Verified: 104 tree entries / 67 blobs; Android source, PWA, workflows and tools are present, including `tools/audit_android_runtime.py`. The source ZIP was not changed during the second restoration.
+Verified: 104 tree entries / 67 blobs; Android source, PWA, workflows and tools are present, including `tools/audit_android_runtime.py`. The source ZIP was not changed in the second restoration.
 
-**Git safety:** always specify the current head tree as `base_tree_sha`; never create a tree from scratch for documentation-only updates. Verify the ref and tree after each write.
+**Git safety:** always specify the current head tree as `base_tree_sha`; never create a tree from scratch for documentation-only updates. Verify ref and tree after each write.
 
-## Android Companion
+## Companion workflow scheduling
 
-- Companion #76 [run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213870413) is `in_progress`: JDK 17, SDK 36, Gradle 9.6, contracts and wrapper passed; build/lint is active; no artifact yet.
-- Companion #74 [passed](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213358769): build, lint, `apksigner verify` and upload passed. Artifact `Pocket-Dev-Studio-Android-3.3.5-alpha-debug`: 2,571,695 bytes; SHA-256 `409edd5ca7167175a0209b98ac977c70cdedf5a3ee94e5c28a5eaf58d2371194`. Companion/PWA only, no Codex.
+Commit `3fb903d5897ac5cee6b52069580599fc16b597c4` changes Companion CI to run on code pushes to `main` and `import/**`, filtered by relevant paths, and on PR `opened/reopened` only. This prevents documentation-only PR syncs from repeatedly cancelling Companion builds while retaining tests for actual code pushes.
+
+- Companion #79 [run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50214150087) is `pending`; job not started yet.
+- Companion #78 (`50214065626`) was cancelled during build/lint after a newer branch update.
+- Companion #74 [passed](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213358769): build, lint, `apksigner verify` and upload passed. Artifact Companion/PWA: 2,571,695 bytes; SHA-256 `409edd5ca7167175a0209b98ac977c70cdedf5a3ee94e5c28a5eaf58d2371194`. No Codex runtime.
 - Companion #75 (`50213388199`) ended `action_required`; not a build pass or failure.
 
 ## Codex Android ARM64 runtime
