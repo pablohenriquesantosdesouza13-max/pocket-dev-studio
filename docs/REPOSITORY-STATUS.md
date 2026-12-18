@@ -1,9 +1,10 @@
 # Repository status
 
-Last reviewed: 18/12/2026 00:03 BRT (America/Sao_Paulo)
+Last reviewed: 18/12/2026 00:04 BRT (America/Sao_Paulo)
 Branch: `import/v3.3.5-alpha-source`
 Implementation restoration: `c2c48c7ee6f75b365906b1b176254dc68bf11a10`
 Companion workflow trigger adjustment: `3fb903d5897ac5cee6b52069580599fc16b597c4`
+Documentation checkpoint parent: `680eb8303c1abaf5143f750518272e28dd94380a`
 
 ## Branch integrity
 
@@ -15,10 +16,9 @@ Verified: 104 tree entries / 67 blobs; Android source, PWA, workflows and tools 
 
 ## Companion workflow scheduling
 
-Commit `3fb903d5897ac5cee6b52069580599fc16b597c4` changes Companion CI to run on code pushes to `main` and `import/**`, filtered by relevant paths, and on PR `opened/reopened` only. This prevents documentation-only PR syncs from repeatedly cancelling Companion builds while retaining tests for actual code pushes.
-
-- Companion #79 [run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50214150087) is `pending`; job not started yet.
-- Companion #78 (`50214065626`) was cancelled during build/lint after a newer branch update.
+Commit `3fb903d5897ac5cee6b52069580599fc16b597c4` makes Companion CI run on relevant code pushes to `main` and `import/**`, and on PR `opened/reopened` only. Documentation-only PR updates should no longer trigger or cancel builds.
+- Companion #79 [run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50214150087) is `in_progress`: JDK 17, SDK 36, Gradle 9.6, contracts and wrapper passed; build/lint active; no artifact.
+- Companion #78 (`50214065626`), #77 (`50213985494`) and #76 (`50213870413`) were cancelled during build/lint after successive PR updates.
 - Companion #74 [passed](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213358769): build, lint, `apksigner verify` and upload passed. Artifact Companion/PWA: 2,571,695 bytes; SHA-256 `409edd5ca7167175a0209b98ac977c70cdedf5a3ee94e5c28a5eaf58d2371194`. No Codex runtime.
 - Companion #75 (`50213388199`) ended `action_required`; not a build pass or failure.
 
@@ -29,7 +29,7 @@ Commit `3fb903d5897ac5cee6b52069580599fc16b597c4` changes Companion CI to run on
 - Static validation passed: ELF64/AArch64/ET_DYN-PIE, `/system/bin/linker64`, SONAME, complete `DT_NEEDED` closure and SHA-256.
 - Commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76` fixes SDK ownership and adds explicit ELF audit plus early runtime snapshot upload.
 - Integrated #17 (`50196767940`) and #18 (`50213351690`) were cancelled at step 6; no artifacts.
-- Integrated #19 [run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213862490), SHA `c2c48c7ee6f75b365906b1b176254dc68bf11a10`, is `in_progress`: steps 1–2 passed; step 3 disk cleanup active; no artifacts. Log retrieval returned 404 `BlobNotFound`.
+- Integrated #19 [run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213862490), SHA `c2c48c7ee6f75b365906b1b176254dc68bf11a10`, is `in_progress`: steps 1–5 passed; step 6 is building Codex/Code Mode Host. No artifacts; log retrieval returned 404 `BlobNotFound`.
 
 ## Source import
 
