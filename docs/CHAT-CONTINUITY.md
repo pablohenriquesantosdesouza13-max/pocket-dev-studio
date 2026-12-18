@@ -1,6 +1,6 @@
 # Pocket Dev Studio — continuidade entre conversas
 
-Atualizado: 17/12/2026 22:05 (America/Sao_Paulo)
+Atualizado: 18/12/2026 22:04 (America/Sao_Paulo)
 
 ## Identificação do projeto
 - Repositório: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio
@@ -19,9 +19,9 @@ Atualizado: 17/12/2026 22:05 (America/Sao_Paulo)
 ## Execução integrada em andamento
 - Run #17: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940
 - Commit do workflow: `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`
-- Última consulta em 17/12/2026 às 22:03 BRT: workflow `in_progress`; steps 1–5 passaram; step 6 `Build Codex and Code Mode Host with official Termux package builder` continua `in_progress`; ainda sem artifacts nessa consulta.
+- Última consulta em 18/12/2026 22:04 (America/Sao_Paulo): run #17 segue `in_progress`; steps 1–5 passaram e step 6, compilação Codex + Code Mode Host, continua `in_progress`; sem artifact até esta consulta.
 - A execução integrada permanece run #17 ID `50196767940`, SHA `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`. Não iniciar outra execução enquanto esta estiver ativa.
-- Run Android Companion #66: ID `50197473991`, commit `7d37ca3856fd683eaf0e48963bcdb57a4f04093b`; setup SDK, Android SDK 36, Gradle e validações concluíram; step `Build and lint debug Companion` estava `in_progress`. É workflow independente e não inclui Codex; não confundir com o APK integrado.
+- Android Companion #73: ID 50197978803, commit 409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c; SDK, SDK 36 e Gradle passaram; validação de contratos estava em andamento. É workflow separado e não inclui runtime Codex.
 - Não iniciar outro build integrado enquanto o run #17 estiver ativo.
 - Depois da compilação, a mesma execução deve extrair os binários, preparar o bundle, executar o relatório ELF explícito, fazer upload antecipado e continuar no Android SDK, Gradle, APK, lint, assinatura e upload final.
 
@@ -45,9 +45,9 @@ O usuário autorizou o assistente a escolher e executar o próximo gate técnico
 - Automação ativa: `Automation_648a34186cc48191b04f7055c180baa8`
 - Título: **Avançar Pocket Dev Studio**
 - Modo: verificação condicional recorrente, no máximo uma vez por hora, fuso `America/Sao_Paulo`.
-- Agenda horária (no máximo uma execução por hora), fuso `America/Sao_Paulo`; próxima verificação prevista para 22:47:45 BRT.
-- Instruções atualizadas: a cada execução, conferir GitHub, agir nos próximos passos tecnicamente permitidos e enviar uma atualização breve mesmo que não haja avanço. Se não houver mudança, informar qual etapa continua ativa sem inventar progresso.
-- Antes de cada mensagem automática, atualizar este arquivo, `docs/REPOSITORY-STATUS.md` e `DEVELOPMENT-STATUS.md` com commit, run, estado, evidências e próxima ação. A mesma regra vale para cada resposta enviada nesta conversa.
+- Agenda horária (máximo uma execução por hora), fuso America/Sao_Paulo. A automação está ativa; a execução agendada mais recente ainda não produziu nova atualização registrada.
+- Instruções: em cada execução agendada, verificar GitHub, avançar nos gates permitidos e enviar um resumo curto de estado; registrar explicitamente quando não houver mudança.
+- Antes de cada atualização enviada, sincronizar este arquivo, docs/REPOSITORY-STATUS.md e DEVELOPMENT-STATUS.md com horário, branch/commit, runs ativos, evidências e próxima ação.
 - Últimos registros de status sincronizados: `docs/REPOSITORY-STATUS.md` e `DEVELOPMENT-STATUS.md`; esta instrução de continuidade é atualizada por último para refletir o estado conjunto.
 
 ## Instrução para um novo chat
