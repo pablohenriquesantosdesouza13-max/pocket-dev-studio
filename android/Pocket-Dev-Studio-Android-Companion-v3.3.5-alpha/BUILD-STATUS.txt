@@ -1,12 +1,14 @@
 Pocket Dev Studio Android Companion 3.3.5-alpha
-Status: SOURCE + ANDROID DEBUG BUILD VALIDATED / CODEX RUNTIME BUILD IN PROGRESS
+Status: SOURCE ONLY / EXPERIMENTAL
 
-- Official Gradle 9.6.0 Wrapper scripts and JAR are included.
-- Gradle 9.6.0 binary distribution checksum is pinned in gradle-wrapper.properties.
-- Android Companion source builds with JDK 17, Android SDK 36 and Gradle 9.6.0.
-- The first debug APK build passed assembleDebug, lintDebug and apksigner verification.
-- The debug APK from this build does not include the Codex ARM64 runtime.
-- A separate pinned Termux package-builder workflow is being used to compile codex and codex-code-mode-host for aarch64-linux-android.
-- The Termux workflow applies the PDS helper-path patch and collects the exact private shared-library closure before runtime packaging.
-- Runtime ELF audits, APK rebuild with real binaries, physical-device execution, login and Code Mode tests remain mandatory.
-- Do not distribute this debug APK as a working Codex app or as a final release.
+- Companion source and build workflow are present; no APK was generated in this session.
+- No real Android Codex executable pair, helper, private libraries or runtime manifest are included.
+- Android 10+ W^X strategy: binaries are not copied into writable app storage. They must be packaged in app/src/main/jniLibs/arm64-v8a and extracted into nativeLibraryDir.
+- The runtime packager audits Android PIE ELF64/AArch64, linker path, SONAME, DT_NEEDED closure, APK-compatible library names, SHA-256, and the compiled CODEX_CODE_MODE_HOST_PATH patch marker.
+- Versioned shared libraries are normalized with patchelf; dependencies without a supplied/private or recognized Android system library block packaging.
+- Companion verifies executable/helper/library hashes in nativeLibraryDir and provides explicit CODEX_CODE_MODE_HOST_PATH to the patched Codex build.
+- Patch applies to the pinned Codex 0.177.4 source line; it has a local fixture test but has not been integrated into a real Android build.
+- Validation is static/unit-level. No complete Android SDK/Gradle build, APK install, Codex runtime start, device-code login, Code Mode execution, or read-only sandbox test has been performed.
+- No physical Motorola G34 validation and no HostGator deployment have been performed.
+
+Do not label this alpha as ready to install or publish as a final release.

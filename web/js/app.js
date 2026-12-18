@@ -935,7 +935,7 @@
       if(!location.hash)location.hash='#/shelf';
       state.lastHash=location.hash;
       render();
-      if('serviceWorker' in navigator && location.hostname!=='appassets.androidplatform.net' && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Service worker não registrado:',error));
+      if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Service worker não registrado:',error));
     }catch(error){APP.innerHTML=`<div class="error-page"><div class="error-card"><div class="brand-mark">p</div><p class="eyebrow">POCKET DEV STUDIO</p><h1>Não foi possível iniciar.</h1><p>${esc(error.message)}</p><p>Abra este projeto por HTTPS ou localhost e tente novamente.</p></div></div>`;}
   }
   init();

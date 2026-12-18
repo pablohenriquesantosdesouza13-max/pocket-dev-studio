@@ -154,7 +154,7 @@ class CodexAppServer(
         val params = JSONObject()
             .put("cwd", cwd)
             .put("approvalPolicy", "on-request")
-            .put("sandbox", "read-only")
+            .put("sandbox", "readOnly")
             .put("serviceName", "pocket-dev-studio")
             .put("dynamicTools", dynamicTools)
         val result = request("thread/start", params, 90)
