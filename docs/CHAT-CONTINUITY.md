@@ -1,10 +1,11 @@
 # Pocket Dev Studio — continuidade entre conversas
 
-Atualizado: 18/12/2026 22:04 (America/Sao_Paulo)
+Atualizado: 18/12/2026 22:55 (America/Sao_Paulo)
 
 ## Identificação do projeto
 - Repositório: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio
 - Branch de trabalho: `import/v3.3.5-alpha-source`
+- Head confirmado neste checkpoint: `44084efe167e282986c27ff68f392be00b556b12`
 - PR: #2, permanece Draft e aberto contra `main`.
 - Não fazer merge em `main`, não publicar release e não marcar o projeto como pronto sem os gates e teste físico.
 
@@ -19,11 +20,17 @@ Atualizado: 18/12/2026 22:04 (America/Sao_Paulo)
 ## Execução integrada em andamento
 - Run #17: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940
 - Commit do workflow: `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`
-- Última consulta em 18/12/2026 22:04 (America/Sao_Paulo): run #17 segue `in_progress`; steps 1–5 passaram e step 6, compilação Codex + Code Mode Host, continua `in_progress`; sem artifact até esta consulta.
+- Última consulta em 18/12/2026 22:55 (America/Sao_Paulo): run #17 segue `in_progress`; steps 1–5 passaram e step 6, compilação Codex + Code Mode Host, continua `in_progress` desde 21:58 BRT (aprox. 57 minutos); sem artifacts. O job não mudou de etapa desde 21:58 BRT. A consulta aos logs retornou `404 BlobNotFound`, então ainda não há saída de compilação disponível para diagnóstico.
 - A execução integrada permanece run #17 ID `50196767940`, SHA `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`. Não iniciar outra execução enquanto esta estiver ativa.
-- Android Companion #73: ID 50197978803, commit 409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c; SDK, SDK 36 e Gradle passaram; validação de contratos estava em andamento. É workflow separado e não inclui runtime Codex.
+- Android Companion #73: ID 50197978803, commit `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`; concluído com `success` em 18/12/2026 22:06 BRT. Passaram setup JDK 17/SDK, SDK 36, Gradle 9.6, contratos, wrapper, build, lint, `apksigner verify` e upload. Artifact `Pocket-Dev-Studio-Android-3.3.5-alpha-debug` (2.571.693 bytes; SHA-256 `333645e6e14505dc20817c2fa4869b6bd78eabea225f6d25b65b4eca3ecb6e8b`). É APK Companion/PWA, sem runtime Codex; não é o APK integrado final.
 - Não iniciar outro build integrado enquanto o run #17 estiver ativo.
 - Depois da compilação, a mesma execução deve extrair os binários, preparar o bundle, executar o relatório ELF explícito, fazer upload antecipado e continuar no Android SDK, Gradle, APK, lint, assinatura e upload final.
+
+## Checkpoint 18/12/2026 22:55 BRT
+- Branch head confirmado: `44084efe167e282986c27ff68f392be00b556b12`.
+- Sem mudança no run integrado #17: permanece na compilação do step 6; não iniciar execução concorrente.
+- Companion #73 terminou com sucesso e gerou apenas o APK-base/PWA; não substitui o artifact integrado.
+- Próximo passo: aguardar mudança do step 6; assim que houver conclusão, inspecionar logs, artifact de runtime e relatório ELF antes de qualquer correção.
 
 ## Próximo gate
 Aguardar e verificar run #17. Se terminar:
