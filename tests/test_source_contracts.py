@@ -66,8 +66,11 @@ class PocketDevSourceContracts(unittest.TestCase):
         self.assertIn("never overwrite them with the", self.js)
 
     def test_codex_filesystem_is_read_only(self):
-        self.assertIn('.put("sandbox", "readOnly")', self.server)
+        # thread/start uses SandboxMode (kebab-case); turn/start uses the
+        # SandboxPolicy tagged enum (camelCase). These wire values differ.
+        self.assertIn('.put("sandbox", "read-only")', self.server)
         self.assertIn('.put("type", "readOnly")', self.server)
+        self.assertNotIn('.put("sandbox", "readOnly")', self.server)
 
     def test_direct_file_change_requests_are_declined(self):
         self.assertIn('"item/fileChange/requestApproval"', self.server)
@@ -88,11 +91,26 @@ class PocketDevSourceContracts(unittest.TestCase):
         self.assertIn('uri.path == "/codex/device"', self.server)
         self.assertIn('userCode.matches(Regex("[A-Z0-9-]{4,20}"))', self.server)
 
-    def test_native_bridge_is_restricted_to_trusted_host_and_main_frame(self):
-        self.assertIn('private val trustedHost = "pablolab.com.br"', self.activity)
-        self.assertIn('private val appPath = "/pocket-dev-studio/"', self.activity)
-        self.assertIn('setOf("https://pablolab.com.br")', self.activity)
+    def test_native_bridge_is_restricted_to_bundled_web_asset_origin_and_main_frame(self):
+        self.assertIn('private val trustedHost = "appassets.androidplatform.net"', self.activity)
+        self.assertIn('private val appPath = "/assets/pocket-dev-studio-web/"', self.activity)
+        self.assertIn('setOf(appOrigin)', self.activity)
+        self.assertIn('WebViewAssetLoader.AssetsPathHandler(this)', self.activity)
+        self.assertIn('assetLoader.shouldInterceptRequest(request.url)', self.activity)
         self.assertIn('if (!isMainFrame || sourceOrigin.host != trustedHost || !isTrustedDocument)', self.activity)
+
+    def test_embedded_android_pwa_origin_skips_service_worker_cache(self):
+        self.assertIn("location.hostname!=='appassets.androidplatform.net'", self.js)
+
+    def test_android_companion_bundles_the_pwa_during_gradle_build(self):
+        self.assertIn('rootProject.projectDir.parentFile.parentFile.resolve("web")', self.gradle)
+        self.assertIn('generated/pds-web-assets', self.gradle)
+        self.assertIn('pocket-dev-studio-web', self.gradle)
+        self.assertIn('class StagePocketDevWebAssets', self.gradle)
+        self.assertIn('androidComponents {', self.gradle)
+        self.assertIn('onVariants(selector().all())', self.gradle)
+        self.assertIn('variant.sources.assets?.addGeneratedSourceDirectory', self.gradle)
+        self.assertNotIn('android.sourceSets.getByName("main").assets.srcDir', self.gradle)
 
     def test_external_custom_schemes_are_blocked(self):
         self.assertIn('uri.scheme !in setOf("https", "http", "mailto", "tel")', self.activity)

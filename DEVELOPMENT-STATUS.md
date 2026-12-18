@@ -1,49 +1,40 @@
 # Estado do desenvolvimento — Pocket Dev Studio 3.3.5-alpha
 
-Data: 15 de dezembro de 2026
+Data: 17/12/2026 23:58 BRT (America/Sao_Paulo)
+Branch: `import/v3.3.5-alpha-source`
+Head anterior à segunda restauração: `da548cd896912c9c884fcb48daf7ab301bfd436a`
+Fonte de restauração das alterações Android: `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`
 
-## Avanços desta atualização
+## Integridade da branch e restauração
 
-- PWA e Companion versionados como 3.3.5-alpha; cache do Service Worker atualizado para não misturar recursos de versões anteriores.
-- Corrigida a arquitetura do runtime Android: nenhum executável é copiado para `filesDir`/`cacheDir` nem recebe `chmod` depois da instalação.
-- O Companion agora procura o Codex e o helper na área nativa extraída pelo Android (`applicationInfo.nativeLibraryDir`) e valida cada arquivo por SHA-256 antes de permitir inicialização.
-- O Gradle foi configurado para empacotar arquivos nativos em `jniLibs/arm64-v8a` com extração legada (`extractNativeLibs=true`, `useLegacyPackaging=true`). Os nomes especiais `libpds_codex.so` e `libpds_codex_code_mode_host.so` permitem que Package Manager os extraia em Android API 29–35.
-- O App Server recebe `PATH`, `LD_LIBRARY_PATH` e `CODEX_CODE_MODE_HOST_PATH`; o helper não depende da descoberta do executável por `termux-exec`.
-- Criado patch upstream para Codex 0.177.4 que lê `CODEX_CODE_MODE_HOST_PATH` antes de tentar localizar o helper como executável irmão. O empacotador exige a presença desse marcador no binário final, evitando empacotar acidentalmente Codex sem o patch. O script de aplicação valida o contexto e é idempotente.
-- O empacotador Android agora exige ELF64/AArch64 PIE (`ET_DYN`) nos executáveis, interpretador `/system/bin/linker64`, `SONAME` nas bibliotecas, fechamento de dependências e arquivos sem symlinks.
-- Bibliotecas com nomes versionados como `libssl.so.3` são normalizadas para nomes extraíveis `libssl.so`, com atualização de `DT_SONAME` e referências `DT_NEEDED` via `patchelf`.
-- O bundle e o diretório `jniLibs` são preparados em staging e ativados como par com rollback; backups antigos não são apagados silenciosamente.
-- Criado workflow GitHub Actions para validação, build/lint do APK debug e verificação da assinatura. O workflow ainda não foi executado.
-- Adicionados testes de empacotamento Android, PIE, normalização de SONAME, dependências, rollback e aplicação idempotente do patch do helper.
+Foi detectado que os checkpoints de documentação `44084efe`, `49feb8ab` e `3e86c7b` haviam deixado a branch com somente quatro entradas na árvore Git, porque os commits foram criados sem `base_tree_sha`. A primeira restauração foi feita em `dbe6d328ec2543e9879e50dfd2d700e898f763c8`, usando a árvore íntegra de `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`.
 
-## Validação executada nesta sessão
+Em seguida, o workflow de importação #50 foi disparado porque a restauração reintroduziu o ZIP-fonte no diff. Ele validou o arquivo e criou `da548cd896912c9c884fcb48daf7ab301bfd436a`, mas reimportou a versão original do ZIP e substituiu 13 arquivos modificados do projeto Android/CI. A comparação de árvores identificou exatamente esses arquivos. Esta segunda restauração reaplica a árvore completa de `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c` (104 entradas), preservando as correções de Codex ARM64, auditoria ELF, SDK e Companion. O ZIP-fonte já existe na branch e não está sendo alterado nesta segunda restauração, evitando novo disparo do importador.
 
-- `node --check` em `web/js/app.js` e `web/js/pds-backup.js`.
-- Testes Node do backup/ZIP: 15 aprovados.
-- Validação estrutural da PWA: aprovada.
-- Testes Python de contratos, segurança, packager e aplicação do patch: 63 aprovados.
-- Total de testes automatizados: 78 (15 Node + 63 Python).
-- Quatro classes Kotlin (`CodexRuntimeBundle`, `CodexAppServer`, `CodexRuntime` e `ProjectStore`) compiladas contra stubs Android/JSON mínimos; não inclui `MainActivity.kt` e não substitui o build Android Gradle.
-- `tools/build_android_debug.sh` tentou iniciar, mas parou porque Gradle 9.6.0 não está instalado. Também não há Android SDK, `sdkmanager` ou ADB neste ambiente. Log completo em `reports/validation-3.3.5-alpha.log`.
+**Regra obrigatória para futuras atualizações:** criar árvore Git sempre com `base_tree_sha` do head atual; nunca criar uma árvore do zero para editar documentos.
 
-## Situação que não pode ser apresentada como concluída
+## CI — estado observado antes desta segunda restauração
 
-- Nenhum executável Codex/Code Mode host Android ARM64 foi produzido para esta entrega.
-- Não existe `runtime-manifest.json` com hashes de binários reais nem bibliotecas nativas reais incluídas no Companion.
-- Não foi gerado APK nesta sessão e o workflow de CI ainda não foi executado.
-- Não houve build completo com Android SDK/Gradle, assinatura de distribuição ou instalação no Motorola G34.
-- Não houve inicialização real do App Server, login ChatGPT por código de dispositivo, teste de Code Mode/helper, chamada de ferramenta ou ensaio da sandbox read-only.
-- O patch `CODEX_CODE_MODE_HOST_PATH` foi testado com fixture local; sua integração em um build Codex 0.177.4 e o processo Android real ainda precisam ser verificados.
-- Nenhum upload foi feito para a HostGator.
+- **Integrated #17** (`50196767940`, SHA `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`): foi cancelado quando o novo build integrado entrou no grupo de concorrência. Steps 1–5 passaram; o step 6 de compilação foi cancelado; sem artifacts.
+- **Integrated #18** ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213351690), SHA `dbe6d328ec2543e9879e50dfd2d700e898f763c8`): `in_progress`; setup passou e estava no step 3 de limpeza de espaço em disco; sem artifacts na consulta.
+- **Companion #74** ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213358769), SHA `dbe6d328ec2543e9879e50dfd2d700e898f763c8`): `in_progress`; JDK, SDK 36 passaram; Gradle 9.6 estava sendo configurado.
+- **Companion #75** (`50213388199`, SHA `da548cd896912c9c884fcb48daf7ab301bfd436a`): terminou com `action_required`; não interpretar como aprovação ou falha de build.
+- **Import #50** ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213351685), SHA `dbe6d328ec2543e9879e50dfd2d700e898f763c8`): concluiu `success` na validação do ZIP, testes e importação. A reimportação do ZIP substituiu 13 arquivos customizados, já identificados para restauração.
 
-## Próximos marcos objetivos
+Os novos workflows gerados por esta segunda restauração devem ser consultados novamente; não iniciar builds manuais duplicados.
 
-1. Compilar `codex` e `codex-code-mode-host` a partir do mesmo código-fonte para `aarch64-linux-android`/`arm64-v8a`, aplicando o patch registrado.
-2. Auditar as dependências `.so` exatas e preparar o bundle em `jniLibs/arm64-v8a`; não usar binários genéricos `linux-aarch64`.
-3. Executar o workflow ou build local com Android SDK 36, corrigir eventuais erros Gradle/manifest/empacotamento e verificar APK.
-4. Instalar no Motorola G34 e testar `codex --version`, `app-server --listen stdio://`, helper, bibliotecas, login, `account/read`, threads e ferramentas.
-5. Comprovar que o sandbox read-only bloqueia gravação direta e que só as ferramentas PDS aprovadas podem alterar IndexedDB após consentimento.
-6. Testar importação/exportação, backup, restauração, reinício, permissões, preview e navegação real.
-7. Só depois assinar release, publicar a PWA na HostGator e tratar o Companion como versão pronta.
+## Base técnica
 
-A PWA pode ser hospedada separadamente; o agente Codex local continua indisponível até os marcos Android acima serem comprovados.
+- Codex `0.177.4`, builder Termux fixado em `7cee0fbc1a64329584f4c22af6c399b66c1a2897`.
+- Run #16 gerou `codex_0.177.4-1_aarch64.deb`, com `codex` e `codex-code-mode-host` ARM64.
+- O empacotador validou ELF64/AArch64/ET_DYN-PIE, linker `/system/bin/linker64`, SONAME, fechamento `DT_NEEDED` e SHA-256.
+- Commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76` contém correção do SDK, `tools/audit_android_runtime.py`, auditoria explícita e upload antecipado.
+- Companion #73 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50197978803)) passou e produziu APK Companion/PWA (2.571.693 bytes; SHA-256 `333645e6e14505dc20817c2fa4869b6bd78eabea225f6d25b65b4eca3ecb6e8b`), mas sem Codex integrado.
+
+## Próximos gates
+
+1. Confirmar a segunda restauração e a integridade de todos os arquivos.
+2. Consultar novos IDs dos workflows e acompanhar o build integrado sem concorrência manual.
+3. Verificar artifact de runtime, relatório ELF, Gradle, lint, `apksigner verify`, conteúdo do APK integrado e hashes.
+4. Somente após APK integrado aprovado, pedir instalação e teste físico no Motorola G34.
+5. Manter PR #2 Draft; sem merge em `main`, release, secrets, keystore ou deploy.
