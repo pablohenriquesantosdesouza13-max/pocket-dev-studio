@@ -48,7 +48,7 @@ O usuário autorizou o assistente a escolher e executar o próximo gate técnico
 - Agenda horária (no máximo uma execução por hora), fuso `America/Sao_Paulo`; próxima verificação prevista para 22:47:45 BRT.
 - Instruções atualizadas: a cada execução, conferir GitHub, agir nos próximos passos tecnicamente permitidos e enviar uma atualização breve mesmo que não haja avanço. Se não houver mudança, informar qual etapa continua ativa sem inventar progresso.
 - Antes de cada mensagem automática, atualizar este arquivo, `docs/REPOSITORY-STATUS.md` e `DEVELOPMENT-STATUS.md` com commit, run, estado, evidências e próxima ação. A mesma regra vale para cada resposta enviada nesta conversa.
-- Últimos registros sincronizados nesta conversa: `docs/CHAT-CONTINUITY.md` (commit `fb1001404c2828f26b0a3ae275e26af0e1a40add`), `docs/REPOSITORY-STATUS.md` (commit `244dada2fafffdfdad229b07d16f61c3edcc0cd8`) e `DEVELOPMENT-STATUS.md` (commit `7ba192e4c172fc05f1cecfd95e429c92359a7847`).
+- Últimos registros de status sincronizados: `docs/REPOSITORY-STATUS.md` e `DEVELOPMENT-STATUS.md`; esta instrução de continuidade é atualizada por último para refletir o estado conjunto.
 
 ## Instrução para um novo chat
 Começar lendo este arquivo, `docs/REPOSITORY-STATUS.md` e `DEVELOPMENT-STATUS.md`. Em seguida consultar diretamente o status atual da branch e da execução integrada #17 (ou qualquer execução mais recente que a substitua). Não pedir ao usuário para repetir essas informações.
