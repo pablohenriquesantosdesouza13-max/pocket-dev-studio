@@ -34,7 +34,7 @@ Data: 17 de dezembro de 2026
 - **Etapa 2 — validação ELF estática concluída no empacotador:** a etapa `Prepare Android APK runtime bundle` passou no run #16. Foram verificadas características ELF64/AArch64/ET_DYN, interpretador Android `/system/bin/linker64`, SONAME, fechamento de dependências e hashes SHA-256 no manifesto.
 - A falha de SDK foi corrigida no commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`: o workflow recria `/usr/local/lib/android/sdk` com propriedade do usuário `runner`. O Companion #63 confirmou setup e instalação do SDK sem erro e concluiu o build independente.
 - Criados `tools/audit_android_runtime.py`, etapa dedicada de relatório ELF e upload antecipado do pacote/runtime para evidência reproduzível.
-- **Revalidação integrada:** [run #17](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940), commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`; na última consulta (17/12/2026 22:03 BRT), steps 1–5 passaram e a etapa de compilação Codex/Code Mode Host (step 6) permanecia `in_progress`, sem artifact ainda.
+- **Revalidação integrada:** [run #17](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940), commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`; na última consulta (17/12/2026 22:05 BRT), steps 1–5 passaram e a etapa de compilação Codex/Code Mode Host (step 6) permanecia `in_progress`, sem artifact ainda.
 - Ainda falta confirmar artifact da auditoria e APK integrado com Codex + Code Mode Host + PWA, além de instalar/testar em Android real.
 
 ## Autonomia e continuidade
