@@ -27,12 +27,13 @@ Data: 16 de dezembro de 2026
 
 ## Runtime Codex Android ARM64
 
-- Pipeline dedicada usa a receita oficial Termux fixada no commit `7cee0fbc1a64329584f4c22af6c399b66c1a2897`.
-- Codex `0.177.4` e SHA-256 do código-fonte estão fixados.
-- O patch `CODEX_CODE_MODE_HOST_PATH` é colocado no diretório de patches de nível superior do pacote Termux, onde o mecanismo oficial o aplica antes da compilação.
-- O coletor percorre a cadeia `DT_NEEDED` com `readelf` e reúne apenas bibliotecas privadas realmente exigidas.
-- A execução GitHub Actions mais recente passou por checkout do Termux e verificação da receita/patch; a etapa longa de compilação Codex + Code Mode Host/Rusty V8 continua em execução.
-- **Ainda não há binários ARM64 aprovados, manifesto de runtime real ou APK com o agente integrado.**
+- Pipeline dedicada usa a receita oficial Termux fixada no commit `7cee0fbc1a64329584f4c22af6c399b66c1a2897`, Codex `0.177.4` e hash da fonte fixado.
+- O patch de `CODEX_CODE_MODE_HOST_PATH` é aplicado antes da compilação, e o coletor reúne as bibliotecas privadas exigidas pela cadeia `DT_NEEDED`.
+- **Etapa 1 concluída:** execução [49877869962](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/49877869962), com pacote `codex_0.177.4-1_aarch64.deb` e os dois executáveis ARM64 extraídos.
+- **Etapa 2 de auditoria estática concluída:** a etapa `Prepare Android APK runtime bundle` passou. O empacotador validou ELF64, AArch64, ET_DYN/PIE, interpretador `/system/bin/linker64`, SONAME, dependências dinâmicas resolvidas e SHA-256 no manifesto.
+- A falha subsequente de provisionamento Android SDK foi identificada como permissão na recriação de `/usr/local/lib/android/sdk`. Correção aplicada no commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`, recriando a pasta com propriedade do usuário `runner`.
+- Também foi criado `tools/audit_android_runtime.py` para produzir um relatório ELF legível e acrescentado upload antecipado do pacote, manifesto, bibliotecas e relatório.
+- A revalidação da permissão do SDK e do relatório está em andamento na execução [50196767940](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940), commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`. Ainda não há confirmação de APK integrado gerado por essa execução.
 
 ## Pendências obrigatórias
 
