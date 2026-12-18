@@ -1,0 +1,222 @@
+TAP version 13
+# Subtest: safePath accepts portable nested project paths
+ok 1 - safePath accepts portable nested project paths
+  ---
+  duration_ms: 1.664303
+  type: 'test'
+  ...
+# Subtest: safePath rejects traversal, absolute, device and control paths
+ok 2 - safePath rejects traversal, absolute, device and control paths
+  ---
+  duration_ms: 0.41699
+  type: 'test'
+  ...
+# Subtest: duplicate project names still receive unique archive folders
+ok 3 - duplicate project names still receive unique archive folders
+  ---
+  duration_ms: 1.059842
+  type: 'test'
+  ...
+# Subtest: manifest round-trip retains project files, chats and history metadata
+ok 4 - manifest round-trip retains project files, chats and history metadata
+  ---
+  duration_ms: 0.813404
+  type: 'test'
+  ...
+# Subtest: manifest rejects archive-path traversal and duplicate files
+ok 5 - manifest rejects archive-path traversal and duplicate files
+  ---
+  duration_ms: 2.25727
+  type: 'test'
+  ...
+# Subtest: manifest rejects invalid chats/history instead of crashing during restore
+ok 6 - manifest rejects invalid chats/history instead of crashing during restore
+  ---
+  duration_ms: 0.569936
+  type: 'test'
+  ...
+# Subtest: manifest enforces project and file-count limits
+ok 7 - manifest enforces project and file-count limits
+  ---
+  duration_ms: 21.142732
+  type: 'test'
+  ...
+# Subtest: createManifest does not silently discard conversations or history beyond limits
+ok 8 - createManifest does not silently discard conversations or history beyond limits
+  ---
+  duration_ms: 0.746652
+  type: 'test'
+  ...
+# Subtest: manifest validates message objects, attachment caps and backup file references
+ok 9 - manifest validates message objects, attachment caps and backup file references
+  ---
+  duration_ms: 0.882899
+  type: 'test'
+  ...
+# Subtest: hasFilePathConflict rejects case-only and file/directory collisions
+ok 10 - hasFilePathConflict rejects case-only and file/directory collisions
+  ---
+  duration_ms: 0.380169
+  type: 'test'
+  ...
+# Subtest: createManifest rejects file/directory and case-only path collisions
+ok 11 - createManifest rejects file/directory and case-only path collisions
+  ---
+  duration_ms: 0.436157
+  type: 'test'
+  ...
+# Subtest: validateManifest rejects file/directory collisions from untrusted archives
+ok 12 - validateManifest rejects file/directory collisions from untrusted archives
+  ---
+  duration_ms: 0.216563
+  type: 'test'
+  ...
+# Subtest: manifest accepts only supported image attachments and matching MIME metadata
+ok 13 - manifest accepts only supported image attachments and matching MIME metadata
+  ---
+  duration_ms: 1.970228
+  type: 'test'
+  ...
+# Subtest: complete backup enforces the same 10,000-file total limit on export and restore
+ok 14 - complete backup enforces the same 10,000-file total limit on export and restore
+  ---
+  duration_ms: 2985.522564
+  type: 'test'
+  ...
+# Subtest: vendored JSZip archive round-trips manifest, text and binary project files
+ok 15 - vendored JSZip archive round-trips manifest, text and binary project files
+  ---
+  duration_ms: 36.067193
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3168.659607
+PASS: arquivos, caminhos, manifesto, Service Worker e ausência de endpoints/chaves API conferidos.
+test_existing_backup_blocks_replacement (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_existing_backup_blocks_replacement) ... ok
+test_includes_private_libraries_and_normalizes_versioned_sonames_for_android (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_includes_private_libraries_and_normalizes_versioned_sonames_for_android) ... ok
+test_invalid_helper_is_detected_before_old_bundle_is_moved (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_invalid_helper_is_detected_before_old_bundle_is_moved) ... ok
+test_invalid_version_is_rejected_before_reading_binaries (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_invalid_version_is_rejected_before_reading_binaries) ... ok
+test_packages_both_executables_in_apk_jni_libs_and_writes_manifest (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_packages_both_executables_in_apk_jni_libs_and_writes_manifest) ... ok
+test_private_library_requires_matching_soname (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_private_library_requires_matching_soname) ... ok
+test_private_library_symlink_is_rejected (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_private_library_symlink_is_rejected) ... ok
+test_rejects_codex_binary_without_android_helper_path_patch_marker (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_rejects_codex_binary_without_android_helper_path_patch_marker) ... ok
+test_rejects_non_pie_android_executables (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_rejects_non_pie_android_executables) ... ok
+test_rejects_same_file_for_both_executables (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_rejects_same_file_for_both_executables) ... ok
+test_rejects_symlink_input_before_following_it (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_rejects_symlink_input_before_following_it) ... ok
+test_rejects_wrong_elf_architecture_without_replacing_existing_assets (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_rejects_wrong_elf_architecture_without_replacing_existing_assets) ... ok
+test_unresolved_non_system_dependency_blocks_bundle_creation (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_unresolved_non_system_dependency_blocks_bundle_creation) ... ok
+test_versioned_library_requires_patchelf (test_prepare_android_runtime.PrepareAndroidRuntimeTests.test_versioned_library_requires_patchelf) ... ok
+test_agent_file_creation_and_rename_recheck_path_conflicts_after_approval (test_source_contracts.PocketDevSourceContracts.test_agent_file_creation_and_rename_recheck_path_conflicts_after_approval) ... ok
+test_agent_mutations_are_serialized_per_project (test_source_contracts.PocketDevSourceContracts.test_agent_mutations_are_serialized_per_project) ... ok
+test_agent_mutations_require_explicit_review (test_source_contracts.PocketDevSourceContracts.test_agent_mutations_require_explicit_review) ... ok
+test_agent_result_uses_latest_indexeddb_snapshot (test_source_contracts.PocketDevSourceContracts.test_agent_result_uses_latest_indexeddb_snapshot) ... ok
+test_agp9_builtin_kotlin_is_configured_without_legacy_plugin (test_source_contracts.PocketDevSourceContracts.test_agp9_builtin_kotlin_is_configured_without_legacy_plugin) ... ok
+test_alpha_package_does_not_ship_an_unverified_runtime (test_source_contracts.PocketDevSourceContracts.test_alpha_package_does_not_ship_an_unverified_runtime) ... ok
+test_android_ci_builds_debug_apk_with_pinned_gradle (test_source_contracts.PocketDevSourceContracts.test_android_ci_builds_debug_apk_with_pinned_gradle) ... ok
+test_android_file_picker_is_connected (test_source_contracts.PocketDevSourceContracts.test_android_file_picker_is_connected) ... ok
+test_android_forbids_executing_runtime_copied_to_files_dir (test_source_contracts.PocketDevSourceContracts.test_android_forbids_executing_runtime_copied_to_files_dir) ... ok
+test_android_runtime_status_does_not_claim_ready_after_process_start_failure (test_source_contracts.PocketDevSourceContracts.test_android_runtime_status_does_not_claim_ready_after_process_start_failure) ... ok
+test_android_version_and_gradle_pair_are_pinned (test_source_contracts.PocketDevSourceContracts.test_android_version_and_gradle_pair_are_pinned) ... ok
+test_app_paths_delegate_to_hardened_shared_validator (test_source_contracts.PocketDevSourceContracts.test_app_paths_delegate_to_hardened_shared_validator) ... ok
+test_app_server_launches_codex_from_apk_native_library_directory (test_source_contracts.PocketDevSourceContracts.test_app_server_launches_codex_from_apk_native_library_directory) ... ok
+test_backup_manifest_rejects_file_folder_collisions (test_source_contracts.PocketDevSourceContracts.test_backup_manifest_rejects_file_folder_collisions) ... ok
+test_backup_module_is_loaded_and_cached (test_source_contracts.PocketDevSourceContracts.test_backup_module_is_loaded_and_cached) ... ok
+test_backup_paths_and_attachments_are_safe_for_browser_restore (test_source_contracts.PocketDevSourceContracts.test_backup_paths_and_attachments_are_safe_for_browser_restore) ... ok
+test_browser_indexeddb_remains_authoritative (test_source_contracts.PocketDevSourceContracts.test_browser_indexeddb_remains_authoritative) ... ok
+test_codex_dynamic_tools_are_mapped_to_app_server_schema (test_source_contracts.PocketDevSourceContracts.test_codex_dynamic_tools_are_mapped_to_app_server_schema) ... ok
+test_codex_filesystem_is_read_only (test_source_contracts.PocketDevSourceContracts.test_codex_filesystem_is_read_only) ... ok
+test_codex_helper_patch_applies_and_is_idempotent (test_source_contracts.PocketDevSourceContracts.test_codex_helper_patch_applies_and_is_idempotent) ... ok
+test_codex_helper_path_patch_is_explicit_and_applied_before_build (test_source_contracts.PocketDevSourceContracts.test_codex_helper_path_patch_is_explicit_and_applied_before_build) ... ok
+test_codex_thread_is_persisted_before_turn_can_emit_dynamic_tools (test_source_contracts.PocketDevSourceContracts.test_codex_thread_is_persisted_before_turn_can_emit_dynamic_tools) ... ok
+test_complete_backup_preserves_project_metadata_and_history (test_source_contracts.PocketDevSourceContracts.test_complete_backup_preserves_project_metadata_and_history) ... ok
+test_complete_backup_restore_is_atomic_and_clears_device_threads (test_source_contracts.PocketDevSourceContracts.test_complete_backup_restore_is_atomic_and_clears_device_threads) ... ok
+test_device_code_login_is_used_and_validated (test_source_contracts.PocketDevSourceContracts.test_device_code_login_is_used_and_validated) ... ok
+test_direct_file_change_requests_are_declined (test_source_contracts.PocketDevSourceContracts.test_direct_file_change_requests_are_declined) ... ok
+test_dynamic_tool_calls_return_to_app_server (test_source_contracts.PocketDevSourceContracts.test_dynamic_tool_calls_return_to_app_server) ... ok
+test_external_custom_schemes_are_blocked (test_source_contracts.PocketDevSourceContracts.test_external_custom_schemes_are_blocked) ... ok
+test_file_import_limits_and_path_collisions_are_enforced (test_source_contracts.PocketDevSourceContracts.test_file_import_limits_and_path_collisions_are_enforced) ... ok
+test_hostgator_cache_guide_matches_current_service_worker (test_source_contracts.PocketDevSourceContracts.test_hostgator_cache_guide_matches_current_service_worker) ... ok
+test_mutating_tools_are_exposed_only_in_agent_mode (test_source_contracts.PocketDevSourceContracts.test_mutating_tools_are_exposed_only_in_agent_mode) ... ok
+test_native_bridge_is_restricted_to_trusted_host_and_main_frame (test_source_contracts.PocketDevSourceContracts.test_native_bridge_is_restricted_to_trusted_host_and_main_frame) ... ok
+test_permission_escalation_is_denied (test_source_contracts.PocketDevSourceContracts.test_permission_escalation_is_denied) ... ok
+test_project_and_full_backup_export_respect_import_size_limits (test_source_contracts.PocketDevSourceContracts.test_project_and_full_backup_export_respect_import_size_limits) ... ok
+test_project_paths_are_confined_and_bounded (test_source_contracts.PocketDevSourceContracts.test_project_paths_are_confined_and_bounded) ... ok
+test_project_sync_stages_before_replacing_existing_copy (test_source_contracts.PocketDevSourceContracts.test_project_sync_stages_before_replacing_existing_copy) ... ok
+test_project_thread_is_resolved_by_original_project (test_source_contracts.PocketDevSourceContracts.test_project_thread_is_resolved_by_original_project) ... ok
+test_proposal_dialog_keeps_complete_text (test_source_contracts.PocketDevSourceContracts.test_proposal_dialog_keeps_complete_text) ... ok
+test_runtime_absence_is_explicit_not_simulated (test_source_contracts.PocketDevSourceContracts.test_runtime_absence_is_explicit_not_simulated) ... ok
+test_runtime_package_builder_checks_android_elf_and_apk_naming (test_source_contracts.PocketDevSourceContracts.test_runtime_package_builder_checks_android_elf_and_apk_naming) ... ok
+test_runtime_requires_android_target_abi_and_checksum_manifest (test_source_contracts.PocketDevSourceContracts.test_runtime_requires_android_target_abi_and_checksum_manifest) ... ok
+test_runtime_requires_embedded_codex_and_code_mode_host (test_source_contracts.PocketDevSourceContracts.test_runtime_requires_embedded_codex_and_code_mode_host) ... ok
+test_runtime_verifies_native_libraries_without_copying_them (test_source_contracts.PocketDevSourceContracts.test_runtime_verifies_native_libraries_without_copying_them) ... ok
+test_sensitive_paths_are_blocked_from_mutations (test_source_contracts.PocketDevSourceContracts.test_sensitive_paths_are_blocked_from_mutations) ... ok
+test_sensitive_paths_are_excluded_from_agent_reads (test_source_contracts.PocketDevSourceContracts.test_sensitive_paths_are_excluded_from_agent_reads) ... ok
+test_stale_file_changes_abort_after_approval (test_source_contracts.PocketDevSourceContracts.test_stale_file_changes_abort_after_approval) ... ok
+test_transcript_context_is_computed_after_thread_policy_change (test_source_contracts.PocketDevSourceContracts.test_transcript_context_is_computed_after_thread_policy_change) ... ok
+test_version_strings_match_web_release (test_source_contracts.PocketDevSourceContracts.test_version_strings_match_web_release) ... ok
+test_zip_limits_are_checked_before_decompression_and_match_restore (test_source_contracts.PocketDevSourceContracts.test_zip_limits_are_checked_before_decompression_and_match_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 0.087s
+
+OK
+PASS: runtime Android 0.177.4 preparado em /tmp/tmp5i01yc9e/companion/app/src/main/jniLibs/arm64-v8a
+IMPORTANTE: compile/instale o APK e valide o linker, helper, sandbox e login em Android real.
+PASS: runtime Android 0.177.4 preparado em /tmp/tmpx8phee5m/companion/app/src/main/jniLibs/arm64-v8a
+IMPORTANTE: compile/instale o APK e valide o linker, helper, sandbox e login em Android real.
+tests/stubs/android/util/Base64.kt:5:31: warning: parameter 'flags' is never used
+    fun decode(value: String, flags: Int): ByteArray = java.util.Base64.getDecoder().decode(value)
+                              ^
+tests/stubs/android/util/Base64.kt:6:42: warning: parameter 'flags' is never used
+    fun encodeToString(value: ByteArray, flags: Int): String = java.util.Base64.getEncoder().encodeToString(value)
+                                         ^
+tests/stubs/org/json/JSONArray.kt:4:19: warning: parameter 'index' is never used
+    fun getString(index: Int): String = ""
+                  ^
+tests/stubs/org/json/JSONArray.kt:5:23: warning: parameter 'index' is never used
+    fun getJSONObject(index: Int): JSONObject = JSONObject()
+                      ^
+tests/stubs/org/json/JSONArray.kt:6:13: warning: parameter 'value' is never used
+    fun put(value: Any?): JSONArray = this
+            ^
+tests/stubs/org/json/JSONObject.kt:4:17: warning: parameter 'source' is never used
+    constructor(source: String)
+                ^
+tests/stubs/org/json/JSONObject.kt:5:13: warning: parameter 'name' is never used
+    fun put(name: String, value: Any?): JSONObject = this
+            ^
+tests/stubs/org/json/JSONObject.kt:5:27: warning: parameter 'value' is never used
+    fun put(name: String, value: Any?): JSONObject = this
+                          ^
+tests/stubs/org/json/JSONObject.kt:6:13: warning: parameter 'name' is never used
+    fun has(name: String): Boolean = false
+            ^
+tests/stubs/org/json/JSONObject.kt:7:19: warning: parameter 'name' is never used
+    fun getString(name: String): String = ""
+                  ^
+tests/stubs/org/json/JSONObject.kt:8:19: warning: parameter 'name' is never used
+    fun optString(name: String, fallback: String = ""): String = fallback
+                  ^
+tests/stubs/org/json/JSONObject.kt:9:16: warning: parameter 'name' is never used
+    fun optInt(name: String, fallback: Int = 0): Int = fallback
+               ^
+tests/stubs/org/json/JSONObject.kt:10:23: warning: parameter 'name' is never used
+    fun optJSONObject(name: String): JSONObject? = null
+                      ^
+tests/stubs/org/json/JSONObject.kt:11:22: warning: parameter 'name' is never used
+    fun optJSONArray(name: String): JSONArray? = null
+                     ^
+tests/stubs/org/json/JSONObject.kt:12:13: warning: parameter 'name' is never used
+    fun opt(name: String): Any? = null
+            ^
+tests/stubs/org/json/JSONObject.kt:13:20: warning: parameter 'name' is never used
+    fun optBoolean(name: String, fallback: Boolean = false): Boolean = fallback
+                   ^
+PASS: CodexRuntimeBundle, CodexAppServer, CodexRuntime e ProjectStore compilam contra stubs mínimos; isso não substitui Android SDK/Gradle.
