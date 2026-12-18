@@ -1,47 +1,63 @@
 # Pocket Dev Studio — continuidade entre conversas
 
-Atualizado: 18/12/2026 01:55 BRT (America/Sao_Paulo)
+Atualizado: 18/12/2026 02:55 BRT (America/Sao_Paulo)
 
 ## Identificação
 - Repositório: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio
 - Branch: `import/v3.3.5-alpha-source`
-- Head antes deste checkpoint documental: `5514ed31204237730b10b5c16ec1d9b747d46bf0`
-- Árvore verificada: `8fe7b8c07e4266620363ce6ac51d62362c70827e` (104 entradas; recursive=true; sem truncamento).
-- PR #2: aberto, Draft, base `main`; head `5514ed31204237730b10b5c16ec1d9b747d46bf0`.
+- Head da branch antes deste checkpoint: `cf8a78114eeed84a0ba5cd6870bc7e630a5143eb`
+- Árvore verificada: `185809643e5c2438a153d3f3d06e07dde52ef3d3` (104 entradas; recursive=true; sem truncamento).
+- PR #2: aberto, Draft, base `main`; não mesclado.
 
-## Integridade da branch
-A árvore atual contém 104 entradas e inclui Android/Gradle, PWA, workflows e `tools/audit_android_runtime.py`. Os caminhos essenciais `android/.../gradlew`, `web/index.html`, `.github/workflows/codex-android-arm64.yml` e `.github/workflows/android-companion.yml` foram confirmados presentes.
+## Resultado atual — APK integrado aprovado para teste físico
+O build integrado #19 concluiu com sucesso:
+- Run: https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213862490
+- ID: `50213862490`; SHA de origem: `c2c48c7ee6f75b365906b1b176254dc68bf11a10`.
+- Job `build-codex-and-apk`, ID `154864796869`: conclusão `success`.
+- Steps principais 1–18 e etapas de cleanup concluídos com sucesso.
+- Step 6 compilou Codex 0.177.4 e Code Mode Host ARM64 pelo builder Termux fixado.
+- Steps 7–10 extraíram o pacote, prepararam o bundle, passaram a auditoria ELF e enviaram o snapshot de auditoria.
+- Steps 11–15 configuraram JDK 17, Android SDK 36, Gradle 9.6 e validaram o Gradle Wrapper.
+- Step 16 compilou, executou lint e verificou a assinatura do APK; Step 18 publicou os artifacts.
 
-O run integrado #19 foi iniciado no SHA `c2c48c7ee6f75b365906b1b176254dc68bf11a10`. O head atual está 6 commits à frente; o diff entre ambos contém somente `.github/workflows/android-companion.yml` e os três documentos de status. Não há alteração de código Android/runtime depois do SHA compilado pelo #19.
+## Artifacts e hashes
+- Artifact final: [Pocket-Dev-Studio-Codex-Android-ARM64-19](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213862490/artifacts/17197393978)
+  - ID `17197393978`; ZIP: 274.709.569 bytes.
+  - Digest do artifact: `sha256:5c4909604962ed4f8a49c661777865730fe1890d69fc1aed29d7890b898ffded`.
+  - Expira em 17/01/2027 02:31:46 BRT.
+- APK dentro do ZIP: `app-debug.apk`, 185.568.640 bytes (~177 MiB).
+  - SHA-256: `d2e95b9751e275cb9022a9f2b6ca2cc8c9b15f1292d09e3f02aee9256ca37d4c`.
+  - Assinatura debug verificada por `apksigner`; esquema APK Signature v2 aprovado; 1 signer.
+- Snapshot de auditoria: [Pocket-Dev-Studio-Codex-ARM64-Audit-19](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213862490/artifacts/17197537913)
+  - ID `17197537913`; ZIP: 266.597.807 bytes.
+  - Digest: `sha256:028dbe4f9af3cef1cc066e54774acd6485923f312fed552570ced45787fae9b0`.
+  - Expira em 17/01/2027 02:29:30 BRT.
 
-Regra Git: atualizar documentação usando `base_tree_sha` do head atual, criar um único commit e atualizar a ref com `expected_sha`. Nunca criar árvore do zero.
+## Evidências da auditoria
+- Relatório `codex-runtime-elf-audit.txt`: `RESULT: PASS`.
+- Codex e Code Mode Host: ELF64, AArch64, ET_DYN/PIE e PT_INTERP `/system/bin/linker64`.
+- Bibliotecas privadas `libcrypto.so` e `libssl.so`: ELF64/AArch64/ET_DYN, SONAME correto e SHA-256 conferido.
+- Todas as entradas `DT_NEEDED` resolvidas por bibliotecas privadas empacotadas ou bibliotecas de sistema Android.
+- O ZIP final foi baixado e inspecionado: integridade ZIP aprovada; APK contém Codex, Code Mode Host, as duas bibliotecas privadas, manifesto e assets PWA (`index.html`, `js/app.js`, `sw.js`).
+- Os quatro hashes das bibliotecas nativas extraídas do APK coincidem com `runtime-manifest.json`; SHA-256 do APK coincide com `app-debug.apk.sha256`.
+- O código Android verifica hashes em `nativeLibraryDir`, inicia Codex por `ProcessBuilder` e aponta `CODEX_CODE_MODE_HOST_PATH` para o helper validado.
+- O Companion #79 é um artifact separado, apenas Companion/PWA; não confundir com o artifact integrado #19.
 
-## CI às 01:55 BRT
-- Integrated #19 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213862490), ID `50213862490`, SHA `c2c48c7ee6f75b365906b1b176254dc68bf11a10`): `in_progress`. Job `build-codex-and-apk` ID `154864796869`; steps 1–5 passaram; step 6 — compilação Codex + Code Mode Host ARM64 pelo builder oficial Termux — continua `in_progress`; steps 7–18 pendentes. Sem artifacts.
-- Run #19 começou por volta de 00:01 BRT e está ativo há aproximadamente 1h54. Último `updated_at` informado pelo GitHub: 03:01:26 UTC (00:01:26 BRT). O workflow define `timeout-minutes: 360`; não iniciar build duplicado enquanto estiver ativo.
-- A tentativa de obter os logs do job às 01:55 BRT retornou HTTP 404 `BlobNotFound`. Logs ativos indisponíveis não constituem evidência de falha.
-- **Sem mudança; run #19 segue na etapa 6.** Próximo passo: aguardar conclusão da compilação; se falhar, examinar logs finais e aplicar apenas correção comprovada.
-- Integrated #18 (`50213351690`) e #17 (`50196767940`): cancelados durante substituição por builds mais recentes; sem artifacts.
-- Companion #79 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50214150087), ID `50214150087`, SHA `3fb903d5897ac5cee6b52069580599fc16b597c4`): `success`. JDK 17, SDK 36, Gradle 9.6, contratos, wrapper, build, lint, verificação de assinatura debug e upload passaram.
-- Artifact Companion #79: `Pocket-Dev-Studio-Android-3.3.5-alpha-debug`, ID `17189328442`, 2.571.699 bytes, SHA-256 `43749f4fd838163a12fb10a2d108cc0e116f7ff2cd0bb5e2803b76f0dc131b7a`, expira em 01/01/2027 03:05:45 UTC. É Companion/PWA sem runtime Codex; não é o APK integrado final.
-- Import #50 ([run](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50213351685), ID `50213351685`): `success` na validação/importação do ZIP. A reimportação substituiu 13 arquivos customizados; eles foram restaurados no SHA `c2c48c7ee6f75b365906b1b176254dc68bf11a10`.
+## Correspondência com a branch
+O SHA compilado pelo #19 é `c2c48c7ee6f75b365906b1b176254dc68bf11a10`. A branch estava em `cf8a78114eeed84a0ba5cd6870bc7e630a5143eb`, sete commits à frente. A comparação confirmou que as mudanças posteriores se limitam a `.github/workflows/android-companion.yml` e aos três documentos de status; não houve alteração de código Android/runtime após o build. O APK corresponde, portanto, ao código Android/runtime atualmente presente na branch.
 
-## Base técnica
-- Codex `0.177.4`; builder Termux fixado em `7cee0fbc1a64329584f4c22af6c399b66c1a2897`.
-- Run #16 compilou `codex_0.177.4-1_aarch64.deb`, com `codex` e `codex-code-mode-host` não vazios.
-- Auditoria estática anterior validou ELF64/AArch64/ET_DYN-PIE, linker Android, SONAME, fechamento `DT_NEEDED` e SHA-256.
-- Commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76` contém correção de permissão do SDK, `tools/audit_android_runtime.py`, auditoria explícita e upload antecipado do runtime.
-- Companion #79 não contém Codex. Nenhum APK integrado foi aprovado.
+## Próximo gate — depende do usuário
+A validação estática e de artifact terminou. Ainda não houve execução em aparelho físico.
+1. Baixar o artifact final #19 pelo link acima e extrair o ZIP.
+2. Instalar `app-debug.apk` no Motorola G34.
+3. Abrir o app e verificar se o status informa runtime Codex disponível e Code Mode Host disponível.
+4. Realizar login pelo fluxo oficial de código de dispositivo do Codex e confirmar conta autenticada.
+5. Executar uma tarefa simples de leitura/conversa e, depois, um teste de alteração de arquivo com aprovação explícita.
 
-## Próximos gates
-1. Acompanhar #19 sem duplicar o build; aguardar step 6 até conclusão ou timeout de 360 minutos.
-2. Após o build, validar extração do pacote, bundle Android, relatório ELF e snapshot antecipado.
-3. Completar JDK/SDK/Gradle, wrapper, build APK, lint, assinatura debug, provenance e artifact final.
-4. Inspecionar o APK e confirmar Codex + Code Mode Host + PWA e hashes.
-5. Só após todos os gates aprovados pedir instalação e teste físico no Motorola G34.
+Não declarar o teste físico concluído até o usuário relatar o resultado. Se a instalação, inicialização ou login falhar, coletar a mensagem/log exato e corrigir com base nessa evidência.
 
 ## Limites
-Manter PR #2 Draft. Não fazer merge em `main`, release, secrets, keystore ou deploy. Não alegar teste físico. Login oficial e teste no dispositivo dependem do usuário.
+Manter PR #2 Draft. Não fazer merge em `main`, release, secrets, keystore ou deploy. Nenhuma chave privada foi criada ou solicitada. O teste físico e o login oficial são dependências do usuário.
 
 ## Automação
-A automação `Avançar Pocket Dev Studio` permanece ativa para verificações horárias e sincronização destes documentos. Ela não executa trabalho contínuo entre execuções.
+A automação horária foi desativada após atingir o gate de APK integrado aprovado, conforme a regra de parar e aguardar o teste físico do usuário. Não executar novos builds até que o teste no dispositivo indique uma correção necessária ou o usuário solicite retomada.
