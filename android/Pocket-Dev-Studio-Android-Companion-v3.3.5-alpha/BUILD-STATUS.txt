@@ -1,0 +1,12 @@
+Pocket Dev Studio Android Companion 3.3.5-alpha
+Status: SOURCE + ANDROID DEBUG BUILD VALIDATED / CODEX RUNTIME BUILD IN PROGRESS
+
+- Official Gradle 9.6.0 Wrapper scripts and JAR are included.
+- Gradle 9.6.0 binary distribution checksum is pinned in gradle-wrapper.properties.
+- Android Companion source builds with JDK 17, Android SDK 36 and Gradle 9.6.0.
+- The first debug APK build passed assembleDebug, lintDebug and apksigner verification.
+- The debug APK from this build does not include the Codex ARM64 runtime.
+- A separate pinned Termux package-builder workflow is being used to compile codex and codex-code-mode-host for aarch64-linux-android.
+- The Termux workflow applies the PDS helper-path patch and collects the exact private shared-library closure before runtime packaging.
+- Runtime ELF audits, APK rebuild with real binaries, physical-device execution, login and Code Mode tests remain mandatory.
+- Do not distribute this debug APK as a working Codex app or as a final release.

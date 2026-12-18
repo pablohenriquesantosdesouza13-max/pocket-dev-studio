@@ -1,0 +1,14 @@
+--- a/codex-rs/install-context/src/lib.rs
++++ b/codex-rs/install-context/src/lib.rs
+@@ -175,2 +175,11 @@
+     pub fn code_mode_host_program(&self) -> PathBuf {
++        // Pocket Dev Studio Android embeds the helper in APK jniLibs under a
++        // PackageManager-extractable lib*.so filename. Honor the explicit path
++        // supplied by the trusted Android launcher before normal sibling lookup.
++        if let Some(path) = std::env::var_os("CODEX_CODE_MODE_HOST_PATH")
++            .filter(|path| !path.is_empty())
++        {
++            return PathBuf::from(path);
++        }
++
+         // prefer the one packed under codex-resources

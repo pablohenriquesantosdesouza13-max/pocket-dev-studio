@@ -1,45 +1,36 @@
 # Repository status
 
-Last reviewed: 2026-12-18 22:55 BRT
+Last reviewed: 17/12/2026 23:55 BRT (America/Sao_Paulo)
+Branch: `import/v3.3.5-alpha-source`
+Previous head before restoration: `3e86c7b0c0fa18689dbdd53bac78f568fcb881f4`
+Restoration source tree: `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`
 
-Branch head: `49feb8ab48fa74684c913badaeb7fa0f73b3f3bd`
+## Branch integrity
 
-## Importação 3.3.5-alpha
+A serious checkpoint error was found: commits `44084efe`, `49feb8ab` and `3e86c7b` were created from a new Git tree without `base_tree_sha`. The branch tree consequently contained only four entries (three status documents and the `docs` directory), omitting the application, Android project, workflows, scripts and assets.
 
-- ZIP-fonte verdadeiro na branch `import/v3.3.5-alpha-source`; SHA-256, `unzip -t`, inspeção de caminhos e extração segura passaram.
-- A árvore-fonte completa foi importada; `main` continua sem merge.
-- A última verificação de fonte reportou 15 testes Node e 63 testes Python aprovados.
-- O importador é acionado só quando o ZIP é alterado ou por despacho manual, para não sobrescrever correções.
+This restoration uses the complete tree from `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c` (104 entries). Tree comparison confirmed the relevant implementation/workflow files match integrated-build commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`; the restoration tree also includes the continuity document. Keep all future documentation commits based on the current branch tree SHA.
 
-## Companion Android
+## Android Companion
 
-- JDK 17, Android SDK 36, Build Tools 36.0.0 e Gradle 9.6.0 provisionados em CI.
-- Wrapper oficial Gradle 9.6.0 e hashes do JAR/distribuição incluídos.
-- O workflow Android Companion [#63](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196894490) passou no commit `f3868aea75b77cd925cb977ebd99f2084f2a11fc`: SDK setup, instalação do SDK 36, Gradle 9.6.0, contratos/testes, `assembleDebug`, `lintDebug`, `apksigner verify` e inspeção dos assets PWA no APK.
-- A revalidação Android Companion #66 (run 50197473991) foi cancelada por atualizações posteriores da branch antes de concluir; não é evidência de APK integrado.
-- O artifact Companion #63 é apenas APK-base com PWA; ele **não contém o runtime Codex**, pois é um workflow separado. Não entregar como APK integrado.
-- A PWA é incorporada via tarefa Gradle de assets gerados registrada em `variant.sources.assets.addGeneratedSourceDirectory`, com bridge WebView via `WebViewAssetLoader`.
-- A bridge WebView usa a origem local `appassets.androidplatform.net`, restrita ao frame principal. A publicação HostGator não é requisito para abrir o APK de teste.
+- Companion run [#73](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50197978803) completed successfully on commit `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`.
+- JDK 17, Android SDK 36, Gradle 9.6.0, contracts, Gradle wrapper integrity, debug build, lint, `apksigner verify` and artifact upload passed.
+- Artifact: `Pocket-Dev-Studio-Android-3.3.5-alpha-debug`, 2,571,693 bytes, SHA-256 `333645e6e14505dc20817c2fa4869b6bd78eabea225f6d25b65b4eca3ecb6e8b`.
+- This Companion/PWA APK does not contain the Codex runtime and must not be delivered as the integrated APK.
 
-## Runtime Codex Android ARM64
+## Codex Android ARM64 runtime
 
-- Pipeline dedicada baseada no Termux commit `7cee0fbc1a64329584f4c22af6c399b66c1a2897`.
-- Codex `0.177.4` e SHA-256 da fonte fixados.
-- Patch PDS `CODEX_CODE_MODE_HOST_PATH` entregue na pasta de patches de nível superior do pacote Termux, conforme o mecanismo oficial.
-- Coletor resolve dependências `DT_NEEDED` e copia apenas bibliotecas privadas necessárias.
-- **Etapa 1 — compilação ARM64: concluída** na execução [#16](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/49877869962), commit `8d5c0d4f08c745cbd69a9d50d6c794c8f7963070`. O builder Termux concluiu a compilação release de `codex` e `codex-code-mode-host`; gerou `codex_0.177.4-1_aarch64.deb`. A extração confirmou exatamente um binário de cada tipo, ambos não vazios.
-- **Etapa 2 — auditoria estática ELF: validada** na mesma execução: a etapa `Prepare Android APK runtime bundle` concluiu com `PASS`. O empacotador exige ELF64/AArch64/ET_DYN (PIE), interpretador `/system/bin/linker64`, SONAME consistente para bibliotecas privadas, resolução integral de `DT_NEEDED` e SHA-256 dos binários e bibliotecas no manifesto.
-- **Correção da falha posterior no Android SDK:** os logs mostraram que a limpeza apagava `/usr/local/lib/android/sdk` e o instalador não conseguia recriar a pasta. No commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76`, o workflow recria a pasta com propriedade do usuário `runner` antes de chamar `android-actions/setup-android`.
-- Foi acrescentado `tools/audit_android_runtime.py`, um passo explícito para gerar `codex-runtime-elf-audit.txt` e um upload antecipado do pacote/manifesto/bibliotecas. A revalidação integrada está na execução [#17](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940), ainda em compilação no step 6 (ativo desde 21:58 BRT, aprox. 57 min); sem artifacts. A API de logs retornou `404 BlobNotFound` enquanto o job continua ativo, portanto não há log disponível para confirmar progresso interno.
+- Termux package builder pinned to `7cee0fbc1a64329584f4c22af6c399b66c1a2897`; Codex version `0.177.4`.
+- Initial ARM64 build run [#16](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/49877869962) produced `codex_0.177.4-1_aarch64.deb`, with non-empty `codex` and `codex-code-mode-host` binaries.
+- Static package validation passed for ELF64/AArch64/ET_DYN-PIE, Android linker `/system/bin/linker64`, SONAME, complete `DT_NEEDED` closure and SHA-256.
+- Commit `953946ea7f79ce20ab1b84d4d5c36a107dae3e76` fixes Android SDK directory ownership and adds `tools/audit_android_runtime.py`, explicit ELF audit and early runtime snapshot upload.
+- Integrated run [#17](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940) is still `in_progress`: steps 1–5 passed; step 6 (Termux Codex + Code Mode Host build) remains active. At 23:55 BRT it had been active for about 1h59. No artifacts were available. Job-log retrieval returned HTTP 404 `BlobNotFound`, which does not prove the build failed.
+- Restoring missing source paths may trigger a new CI run; identify its actual ID and status after the push. Do not launch duplicate manual runs.
 
-## Próximos gates
+## Next gates
 
-1. Aguardar run integrado #17 (50196767940) concluir compilação e auditoria; não iniciar build concorrente.
-2. Corrigir falha comprovada no mesmo workflow, se houver, e confirmar artifact antecipado e relatório ELF.
-3. Confirmar APK integrado Codex + Code Mode Host + PWA, Gradle build/lint, apksigner e artifact final.
-4. Solicitar instalação e teste físico no Motorola G34; isso depende do usuário.
-5. Somente após aprovação física: assinatura release e publicação, mediante autorização.
-
-Android Companion #73 (50197978803), commit `409267f11cdc394bf7d5018a61e8ec4b3bdf8b6c`, concluiu com sucesso em 18/12/2026 22:06 BRT: build, lint, assinatura debug e upload aprovados. Artifact `Pocket-Dev-Studio-Android-3.3.5-alpha-debug`, 2.571.693 bytes, SHA-256 `333645e6e14505dc20817c2fa4869b6bd78eabea225f6d25b65b4eca3ecb6e8b`. É somente Companion/PWA, sem Codex integrado.
-
-O PR nº 2 permanece Draft. Nenhum merge em `main` e nenhum rótulo de release pronto antes dos gates acima.
+1. Verify all source/workflow files are restored on the branch.
+2. Inspect the newly triggered workflows and current integrated run; wait for active jobs.
+3. Verify the explicit ELF audit report, early snapshot, Gradle build/lint, debug signature, integrated APK contents (Codex + Code Mode Host + PWA) and checksums.
+4. Ask the user to install and test only after the integrated APK is approved, on the Motorola G34.
+5. Keep PR #2 Draft. No merge to `main`, release, secrets, signing keystore or deployment without explicit later authorization.
