@@ -34,7 +34,7 @@ Last reviewed: 2026-12-17
 
 1. Aguardar a execução integrada [#17](https://github.com/pablohenriquesantosdesouza13-max/pocket-dev-studio/actions/runs/50196767940): na última consulta (17/12/2026 22:03 BRT), steps 1–5 passaram e o step 6 `Build Codex and Code Mode Host with official Termux package builder` continuava `in_progress`; ainda sem artifacts.
 2. Quando o run #17 concluir, confirmar o passo explícito `Audit Android ARM64 ELF, linker, dependencies and SHA-256` e o artifact antecipado.
-2. Confirmar APK integrado com runtime Codex + Code Mode Host + PWA, Gradle build/lint, apksigner e inspeção de conteúdo. O APK do workflow Companion #63 não serve como substituto.
+3. Confirmar APK integrado com runtime Codex + Code Mode Host + PWA, Gradle build/lint, apksigner e inspeção de conteúdo. Os APKs Companion #63/#66 não servem como substitutos.
 3. Entregar o APK integrado para instalação e validação no Motorola G34: linker, `codex --version`, App Server stdio, helper Code Mode, login oficial e chat.
 4. Comprovar chamadas de ferramentas, sandbox read-only, aprovações/recusas, rollback, backup/restore, persistência e seletor de arquivos no aparelho.
 5. Somente após os testes físicos: assinatura release permanente guardada em segredo e publicação HostGator, mediante aprovação do mantenedor.
